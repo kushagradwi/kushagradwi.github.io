@@ -1,0 +1,55 @@
+/* Shared style for the job pages: same red / black / white language as the home page. */
+:root{color-scheme:light;--red:#e10600;--ink:#0a0a0a;--grey:#5f5f5f;--line:#e6e6e6;--soft:#f4f4f4}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.6 Geist,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3{font-weight:800;text-transform:uppercase;letter-spacing:-.04em;line-height:1;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,7vw,84px)}h2{font-size:clamp(30px,4.6vw,52px)}h3{font-size:clamp(22px,2.6vw,30px)}
+p{margin:0 0 1em}a{color:inherit}
+.mono{font:600 12px/1.4 "Geist Mono",ui-monospace,monospace;text-transform:uppercase;letter-spacing:.02em}
+.band{padding:clamp(48px,7vw,104px) max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+.r{background:var(--red);color:#fff}.k{background:#0a0a0a;color:#f5f5f5}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px;border-radius:8px}
+.r :focus-visible,.k :focus-visible{outline-color:#fff}
+.btn{font:600 14px Geist,sans-serif;text-transform:uppercase;min-height:48px;padding:12px 22px;border-radius:999px;background:#0a0a0a;color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:transform .2s cubic-bezier(.3,1.6,.5,1)}
+.btn:hover{transform:translateY(-2px) scale(1.03)}
+.btn.w{background:#fff;color:var(--red)}.btn.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+nav{position:sticky;top:0;z-index:5;background:var(--red);color:#fff;display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;padding:10px max(3vw,16px);border-bottom:1px solid rgba(0,0,0,.18)}
+nav .me{font-weight:800;text-transform:uppercase;letter-spacing:-.02em;text-decoration:none;margin-right:auto}
+nav a.mono{text-decoration:none;color:rgba(255,255,255,.88);padding:8px 0}nav a.mono:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
+nav .btn{min-height:40px;padding:8px 18px;font-size:13px}
+.hero .top{display:flex;flex-wrap:wrap;gap:20px 28px;align-items:center;margin-bottom:28px}
+.tile{background:#fff;border-radius:22px;padding:18px 24px;height:96px;width:240px;display:grid;place-items:center;box-shadow:0 8px 0 rgba(0,0,0,.18);transform:rotate(-3deg)}
+.tile img{max-width:100%;max-height:50px;display:block}
+.hero .at{font-size:clamp(20px,2.4vw,26px);font-weight:600;margin-top:10px;letter-spacing:-.02em}
+.hero .lead{font-size:clamp(18px,1.9vw,21px);max-width:720px;margin-top:22px;color:rgba(255,255,255,.92)}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.fig{background:#151515;border-radius:20px;padding:22px}
+.fig b{display:block;font-size:clamp(36px,5vw,56px);font-weight:800;letter-spacing:-.04em;color:var(--red);line-height:1}
+.fig span{color:#bdbdbd;font-size:15px}
+.story{display:grid;grid-template-columns:72px minmax(0,1fr);gap:8px 24px;padding:36px 0;border-top:1px solid var(--line)}
+.story:first-of-type{border-top:0}
+.story .n{font:800 44px/1 Geist;color:var(--red);letter-spacing:-.04em}
+.story h3{margin-bottom:14px}
+.story p{color:#333;max-width:760px}
+.story ul{margin:0 0 14px;padding-left:20px;color:#333;max-width:760px}.story li{margin-bottom:6px}
+.label{color:var(--red);margin:14px 0 6px;display:block}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chip{background:var(--soft);border-radius:999px;padding:6px 14px;font-size:14px}
+.k .chip{background:#1b1b1b;color:#e5e5e5}
+.r .chip{background:rgba(0,0,0,.16);color:#fff}
+.pn{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pn a{display:block;text-decoration:none;background:#151515;border-radius:20px;padding:22px;transition:background .2s}
+.pn a:hover{background:#2a0503}
+.pn a.next{text-align:right}
+.pn b{display:block;font-size:22px;font-weight:800;text-transform:uppercase;letter-spacing:-.03em;margin-top:6px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+footer{background:#0a0a0a;color:#bdbdbd;padding:18px max(3vw,16px);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+footer a{text-decoration:none}
+@media(max-width:600px){.story{grid-template-columns:minmax(0,1fr)}.story .n{font-size:34px}.pn{grid-template-columns:minmax(0,1fr)}.pn a.next{text-align:left}.tile{width:200px;height:84px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+/* text stickers for attention phrases */
+.stx{display:inline-block;max-width:100%;padding:.04em .45em .08em;margin:.1em .1em;border-radius:.5em;background:#fff;color:#0a0a0a;font-weight:700;line-height:1.3;box-shadow:0 0 0 2px #0a0a0a,0 4px 0 2px #0a0a0a;transform:rotate(-1.6deg);transition:transform .25s cubic-bezier(.3,1.8,.5,1)}
+.stx:hover{transform:rotate(-4deg) scale(1.04)}
+.story .stx{background:var(--red);color:#fff;transform:rotate(1.2deg)}

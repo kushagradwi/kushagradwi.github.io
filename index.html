@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kushagra Dwivedi</title>
+<meta name="claude:search" content="A clean, playful personal website for a backend engineer and founder: red pages inverted with black and white, huge uppercase headlines, little 3D-style stickers between the words, black project windows and red accents. Calls to action are set as tilted, clickable text stickers. Visitors browse a searchable toolbox of every technology used, with a tooltip on each saying where and how it was used, open a detail page per job, see a die-cut photo sticker of the owner in the headline and bio, read a short bio, see logos of past companies, follow a vertical timeline for a multi-sport athlete app, try live embedded previews of that site and a shared advertising van booking app, paste a job description to get a fit score with reasoning, download a resume and find contact details. Portfolio, personal homepage, developer CV site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;800;900&family=Geist+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: confident, playful, minimal; a builder who runs.
+   IDEA: a sticker-book portfolio: huge shouting headlines with tiny objects from his world (shoe, watch, bib, van) stuck between the words.
+   PICTURE: inline 3D-ish stickers in every headline; project "windows" with live mock screens; a footer of throwable stickers.
+   COLOUR and TYPE: white ground, near-black ink, black work band, red #e10600 as the one brand colour; Geist 800 uppercase + Geist Mono labels.
+   LAYOUT: centred hero, logo row, black work band of windows, white fit check, sticker playground footer. */
+:root{color-scheme:light dark;--red:#e10600;--red2:#ff3b30;--acc:#e10600;
+--bg:light-dark(#ffffff,#0d0d0d);--ink:light-dark(#0a0a0a,#f5f5f5);--grey:light-dark(#6e6e6e,#a3a3a3);--line:light-dark(#ececec,#262626);--soft:light-dark(#f6f6f6,#171717)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:#e10600;color:var(--ink);font:17px/1.6 Geist,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-weight:800;text-transform:uppercase;letter-spacing:-.04em;line-height:1;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,7.4vw,92px)}h2{font-size:clamp(32px,5.4vw,64px)}h3{font-size:clamp(28px,3.6vw,44px)}
+p{margin:0 0 1em}a{color:inherit}
+.mono{font:600 12px/1.4 "Geist Mono",ui-monospace,monospace;text-transform:uppercase;letter-spacing:.02em;color:var(--grey)}
+.band{padding:clamp(56px,8vw,120px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.center{text-align:center}
+.lead{color:var(--grey);font-size:clamp(17px,1.6vw,19px);max-width:620px;margin:24px auto 0}
+.dark{background:#0a0a0a;color:#f5f5f5;--bg:#0a0a0a;--ink:#f5f5f5;--grey:#9a9a9a;--line:#262626;--soft:#151515;--acc:#e10600}
+.r{background:var(--red);color:#fff;--bg:#e10600;--ink:#fff;--grey:rgba(255,255,255,.85);--line:rgba(255,255,255,.35);--soft:rgba(0,0,0,.16);--acc:#0a0a0a}
+.w{background:#fff;color:#0a0a0a;--bg:#fff;--ink:#0a0a0a;--grey:#5f5f5f;--line:#e6e6e6;--soft:#f4f4f4;--acc:#e10600}
+.r .btn{background:#0a0a0a;color:#fff}.r .btn.red{background:#fff;color:#e10600}.r :focus-visible{outline-color:#fff}.r .btn.ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px #fff}
+.w .btn{background:#0a0a0a;color:#fff}.w .btn.red{background:#e10600;color:#fff}.w .btn.ghost{background:transparent;color:#0a0a0a;box-shadow:inset 0 0 0 1.5px #d4d4d4}
+[hidden]{display:none!important}
+/* buttons */
+.btn{font:600 14px Geist,sans-serif;text-transform:uppercase;letter-spacing:-.01em;min-height:48px;padding:12px 22px;border-radius:999px;border:0;background:var(--ink);color:var(--bg);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:10px;transition:transform .2s cubic-bezier(.3,1.6,.5,1),background .2s}
+.btn:hover{transform:translateY(-2px) scale(1.03)}
+.btn.red{background:var(--red);color:#fff}
+.btn.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px var(--line)}
+.btn[disabled]{opacity:.5;cursor:wait;transform:none}
+.btn svg{width:22px;height:22px}
+.dark .btn:not(.red):not(.ghost){background:#fff;color:#0a0a0a}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px;border-radius:8px}
+.row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:36px}
+/* stickers */
+.s{display:inline-block;width:1.05em;height:1.05em;vertical-align:-.14em;margin:0 .06em;transition:transform .35s cubic-bezier(.3,1.8,.5,1);filter:drop-shadow(.035em 0 0 #fff) drop-shadow(-.035em 0 0 #fff) drop-shadow(0 .035em 0 #fff) drop-shadow(0 -.035em 0 #fff) drop-shadow(0 .08em .06em rgba(0,0,0,.3));cursor:pointer}
+.s:hover,.s.pop{transform:rotate(-12deg) scale(1.25)}
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:#e10600;border-bottom:1px solid rgba(0,0,0,.18);display:flex;align-items:center;gap:12px 24px;padding:10px max(3vw,16px);flex-wrap:wrap}
+nav .me{font-weight:800;font-size:15px;text-transform:uppercase;letter-spacing:-.02em;text-decoration:none;margin-right:auto}
+nav .links{display:flex;gap:4px 22px;flex-wrap:wrap}
+nav .links a{text-decoration:none;color:rgba(255,255,255,.85);font-size:12px;padding:8px 0}
+nav .links a:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
+nav .btn{min-height:40px;padding:8px 18px;font-size:13px}
+.prog{position:absolute;left:0;bottom:-1px;height:3px;width:0;background:#0a0a0a}
+.km{font-size:11px;color:#fff;background:#0a0a0a;border-radius:999px;padding:3px 9px;align-self:center}
+/* hero */
+.hero{padding-top:clamp(64px,10vw,140px)}
+.logos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;max-width:820px;margin:28px auto 0}
+.logo{display:flex;flex-direction:column;align-items:center;gap:10px;text-decoration:none;cursor:default}
+.logo .mk{width:100%;height:84px;border-radius:20px;display:grid;place-items:center;background:#fff;padding:16px 20px;box-shadow:0 8px 0 rgba(0,0,0,.18);transition:transform .3s cubic-bezier(.3,1.8,.5,1)}
+.logo .mk img{max-width:100%;max-height:42px;width:auto;height:auto;object-fit:contain;display:block}
+.logo:hover .mk{transform:rotate(-4deg) scale(1.06)}
+.logo b{font-size:13px;font-weight:600}
+.logo small{font-size:12px;color:var(--grey);text-align:center;line-height:1.3}
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:start}
+.about .big{font-size:clamp(20px,2.3vw,26px);line-height:1.4;font-weight:500;letter-spacing:-.01em}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:28px}
+.num{background:var(--soft);border-radius:20px;padding:18px}
+.num b{display:block;font-size:clamp(30px,4vw,44px);font-weight:800;letter-spacing:-.04em;color:var(--acc);line-height:1}
+.num span{font-size:14px;color:var(--grey)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.chip{background:var(--soft);border-radius:999px;padding:6px 14px;font-size:14px;transition:background .2s,color .2s}
+.chip:hover{background:var(--ink);color:var(--bg)}.chip.ok{background:var(--red);color:#fff}
+.chip.no{text-decoration:line-through;opacity:.7}
+.jobs{margin-top:8px}
+.job{display:grid;grid-template-columns:180px minmax(0,1fr);gap:16px;padding:20px 0;border-top:1px solid var(--line)}
+.job h4{margin:0 0 4px;font-size:18px;font-weight:600;letter-spacing:-.01em}
+.job p{color:var(--grey);margin:0;font-size:16px}
+/* windows */
+.win{border:1px solid #2a2a2a;border-radius:18px;overflow:hidden;margin-top:56px;background:#111}
+.win .dots{display:flex;gap:7px;padding:14px 16px;position:absolute;z-index:2}
+.win .dots i{width:11px;height:11px;border-radius:50%;background:#ff5f57}.win .dots i+i{background:#febc2e}.win .dots i+i+i{background:#28c840}
+.win .scr{position:relative;min-height:clamp(320px,42vw,500px);display:grid;place-items:center;overflow:hidden}
+.ptitle{margin-top:22px}
+.ptitle .mono{margin-top:8px;display:block}
+.g1{background:radial-gradient(120% 90% at 50% 110%,#ff6a3d 0,#e10600 35%,#5a0200 75%,#1a0000 100%)}
+.g2{background:radial-gradient(110% 100% at 20% 0,#ffb199 0,#ff3b30 30%,#a30300 70%,#2a0000 100%)}
+.g3{background:linear-gradient(135deg,#1c1c1c,#3a0000 60%,#e10600)}
+.phone{width:min(250px,60%);aspect-ratio:9/18;border-radius:36px;background:#0a0a0a;border:7px solid #222;box-shadow:0 40px 80px rgba(0,0,0,.5);padding:16px 14px;color:#fff;display:flex;flex-direction:column;gap:10px;transform:rotate(-4deg) translateY(30px);transition:transform .6s cubic-bezier(.3,1.4,.5,1)}
+.win:hover .phone{transform:rotate(0) translateY(10px)}
+.live{display:inline-flex;align-items:center;gap:6px;background:var(--red);border-radius:999px;padding:3px 10px;font:600 11px "Geist Mono";width:max-content}
+.live::before{content:"";width:7px;height:7px;border-radius:50%;background:#fff;animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.2}}
+.pstat{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pstat div{background:#1b1b1b;border-radius:12px;padding:8px}
+.pstat b{display:block;font-size:20px;font-weight:800}
+.pstat span{font-size:10px;color:#9a9a9a}
+.phone svg{width:100%;flex:1;min-height:80px}
+.side-note{position:absolute;bottom:14px;right:16px;font-size:11px;color:rgba(255,255,255,.6)}
+/* phases */
+.phases{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.ph{font:600 13px Geist;text-transform:uppercase;min-height:44px;padding:10px 18px;border-radius:999px;border:0;background:#1b1b1b;color:#d4d4d4;cursor:pointer;display:inline-flex;gap:8px;align-items:center;transition:background .2s}
+.ph .n{font-family:"Geist Mono";color:var(--red)}
+.ph[aria-selected=true]{background:var(--red);color:#fff}.ph[aria-selected=true] .n{color:#fff}
+.panel{margin-top:14px;background:#151515;border-radius:20px;padding:clamp(20px,3vw,32px);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:center}
+.panel h4{font-size:24px;font-weight:800;text-transform:uppercase;letter-spacing:-.03em;margin:6px 0 12px}
+.panel ul{margin:0;padding-left:20px;color:#d4d4d4}.panel li{margin-bottom:8px}
+.panel .art{display:grid;place-items:center;font-size:clamp(90px,12vw,150px)}
+.panel .art .s{cursor:default}
+.route{width:100%;height:70px;display:block;margin-top:14px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:20px}
+.card{background:#151515;border-radius:20px;padding:22px}
+.card h4{margin:0 0 8px;font-size:18px;text-transform:uppercase;letter-spacing:-.02em}
+.card p{color:#bdbdbd;margin:0;font-size:16px}
+.toggle{display:flex;flex-wrap:wrap;gap:8px;position:absolute;top:12px;right:14px;z-index:3}
+.toggle button{font:600 12px Geist;text-transform:uppercase;min-height:40px;padding:8px 14px;border-radius:999px;border:0;background:rgba(0,0,0,.45);color:#fff;cursor:pointer}
+.toggle button[aria-pressed=true]{background:#fff;color:#0a0a0a}
+.road{position:absolute;inset:60px 0 56px}
+.road svg{width:100%;height:100%}
+.vanmsg{position:absolute;left:16px;right:16px;bottom:14px;color:#fff;font-weight:500;text-align:center;margin:0}
+#van{transition:transform 1.6s cubic-bezier(.5,0,.3,1)}
+/* fit */
+.fit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;margin-top:48px;text-align:left}
+.drop{border-radius:24px;background:var(--soft);padding:18px;border:2px dashed transparent;transition:border-color .2s}
+.drop.over{border-color:var(--acc)}
+.drop textarea{width:100%;min-height:280px;border:0;resize:vertical;background:transparent;color:var(--ink);font:16px/1.55 Geist,sans-serif;outline:none;margin-top:8px}
+.bar2{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.bar2 .btn{min-height:44px;padding:10px 16px;font-size:13px}
+.bar2 small{margin-left:auto}
+.res{border-radius:24px;border:1px solid var(--line);padding:clamp(18px,3vw,28px);min-height:340px}
+.res .top{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.dial{width:128px;height:128px;flex:none}
+.res h4{margin:22px 0 8px;font-size:14px;text-transform:uppercase}
+.res ul{margin:0;padding-left:20px}.res li{margin-bottom:8px}
+.res li b{display:block}.res li span{color:var(--grey);font-size:15px}
+.empty{color:var(--grey);display:grid;place-items:center;text-align:center;min-height:290px}
+/* footer playground */
+.play{position:relative;min-height:520px;overflow:hidden;border-top:1px solid var(--line);touch-action:pan-y}
+.play .mid{position:relative;z-index:1;text-align:center;padding:150px 16px 40px;pointer-events:none}
+.play .mid .btn,.play .mid a,.play .mid button{pointer-events:auto}
+.stk{position:absolute;z-index:2;cursor:grab;user-select:none;touch-action:none;filter:drop-shadow(0 10px 14px rgba(0,0,0,.25))}
+.stk svg{filter:drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff)}
+.stk:active{cursor:grabbing}
+.stk.glide{transition:left .55s cubic-bezier(.3,1.3,.5,1),top .55s cubic-bezier(.3,1.3,.5,1),transform .55s cubic-bezier(.3,1.3,.5,1)}
+.stk svg{width:100%;height:100%;display:block;pointer-events:none}
+.tag{background:#fff;color:#0a0a0a;border-radius:12px;padding:10px 14px;font:600 13px Geist;white-space:nowrap;box-shadow:inset 0 0 0 1.5px #0a0a0a}
+.tag.r{background:#0a0a0a;color:#fff;box-shadow:none}
+.contact{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 28px;margin-top:22px;color:var(--grey);font-size:15px}
+.contact span{white-space:nowrap}
+footer{background:#0a0a0a;color:#bdbdbd;display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;padding:18px max(3vw,16px);border-top:1px solid var(--line)}
+footer a{text-decoration:none}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:999px;font-weight:600;z-index:40;transition:transform .3s}
+.toast.on{transform:translate(-50%,0)}
+.confetti{position:fixed;width:10px;height:14px;z-index:50;pointer-events:none;border-radius:2px}
+/* text stickers: attention and call-to-action phrases */
+.stx{display:inline-block;max-width:100%;padding:.04em .45em .08em;margin:.1em .1em;border-radius:.5em;background:#fff;color:#0a0a0a;font-weight:700;line-height:1.3;text-decoration:none;box-shadow:0 0 0 2px #0a0a0a,0 4px 0 2px #0a0a0a;transform:rotate(-1.6deg);transition:transform .25s cubic-bezier(.3,1.8,.5,1)}
+.stx:nth-of-type(2n){transform:rotate(1.4deg)}
+.stx.red{background:var(--red);color:#fff;box-shadow:0 0 0 2px #fff,0 4px 0 2px #0a0a0a}
+.w .stx.red{box-shadow:0 0 0 2px #0a0a0a,0 4px 0 2px #0a0a0a}
+a.stx:hover,a.stx:focus-visible,button.stx:hover,button.stx:focus-visible{transform:rotate(0) scale(1.07)}
+button.stx{font:inherit;font-weight:700;border:0;cursor:pointer}
+.mono .stx{font-family:"Geist Mono",monospace;font-size:12px}
+/* toolbox */
+.tbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:28px 0 14px}
+.tsearch{position:relative;flex:1 1 300px}
+.tsearch svg{position:absolute;left:18px;top:50%;width:20px;height:20px;margin-top:-10px;pointer-events:none}
+.tbar input{width:100%;font:16px Geist,sans-serif;min-height:54px;padding:12px 20px 12px 50px;border-radius:999px;border:0;background:#fff;color:#0a0a0a;box-shadow:0 0 0 2px #0a0a0a,0 5px 0 2px #0a0a0a;transition:transform .2s}
+.tbar input:focus{outline:none;transform:translateY(-2px);box-shadow:0 0 0 2px var(--red),0 7px 0 2px var(--red)}
+.tfil{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.tfil button{font:600 12px Geist;text-transform:uppercase;min-height:40px;padding:8px 14px;border-radius:999px;border:0;background:#fff;color:#0a0a0a;box-shadow:inset 0 0 0 1.5px #d4d4d4;cursor:pointer;transition:transform .2s cubic-bezier(.3,1.8,.5,1),background .2s}
+.tfil button:hover{transform:translateY(-2px)}
+.tfil button[aria-pressed=true]{background:var(--red);color:#fff;box-shadow:0 0 0 2px #0a0a0a,0 4px 0 2px #0a0a0a;transform:rotate(-2deg)}
+.tlegend{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin:0 0 22px;font-size:14px;color:#5f5f5f}
+.tlegend i{display:inline-block;width:26px;height:14px;border-radius:999px;vertical-align:-2px;margin-right:6px}
+.tlegend .lj{background:#0a0a0a}.tlegend .ls{box-shadow:inset 0 0 0 1.5px #0a0a0a}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));grid-auto-flow:dense;gap:16px}
+.tcat{position:relative;overflow:hidden;border-radius:24px;padding:20px 20px 22px;transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+.tcat.wide{grid-column:span 2}
+.tcat:hover{transform:translateY(-4px) rotate(-.6deg)}
+.tcat::after{content:attr(data-n);position:absolute;right:10px;bottom:-26px;font:800 120px/1 Geist,sans-serif;letter-spacing:-.06em;opacity:.09;pointer-events:none}
+.tcat h4{position:relative;z-index:1;margin:0 0 14px;font-size:16px;font-weight:800;text-transform:uppercase;letter-spacing:-.02em;display:flex;align-items:center;gap:10px}
+.tcat h4 .g{flex:none;display:grid;place-items:center;min-width:34px;height:34px;padding:0 6px;border-radius:10px;font:700 12px "Geist Mono",monospace;text-transform:none;transform:rotate(-6deg)}
+.tcat h4 .n{margin-left:auto;font:600 12px "Geist Mono",monospace;opacity:.7}
+.tcat .chips{position:relative;z-index:1;margin-top:0}
+.tcat button.chip{border:0;font:14px/1.4 Geist,sans-serif;cursor:help;min-height:32px;padding:6px 13px;border-radius:999px;transition:transform .2s cubic-bezier(.3,1.8,.5,1),box-shadow .2s}
+.tcat button.chip:hover,.tcat button.chip:focus-visible{transform:translateY(-3px) rotate(-3deg)}
+/* card variants: black, red, outlined white, grey */
+.tcat.k{background:#0a0a0a;color:#fff}.tcat.k .g{background:var(--red);color:#fff}
+.tcat.k .chip.cj{background:var(--red);color:#fff}.tcat.k .chip.cs{background:transparent;color:#eee;box-shadow:inset 0 0 0 1.5px #5a5a5a}
+.tcat.r{background:var(--red);color:#fff}.tcat.r .g{background:#fff;color:var(--red)}
+.tcat.r .chip.cj{background:#0a0a0a;color:#fff}.tcat.r .chip.cs{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.7)}
+.tcat.o{background:#fff;color:#0a0a0a;box-shadow:0 0 0 2px #0a0a0a,7px 7px 0 2px #0a0a0a}.tcat.o .g{background:#0a0a0a;color:#fff}
+.tcat.o .chip.cj{background:#0a0a0a;color:#fff}.tcat.o .chip.cs{background:#fff;color:#0a0a0a;box-shadow:inset 0 0 0 1.5px #0a0a0a}
+.tcat.g2{background:#f2f2f2;color:#0a0a0a}.tcat.g2 .g{background:var(--red);color:#fff}
+.tcat.g2 .chip.cj{background:#0a0a0a;color:#fff}.tcat.g2 .chip.cs{background:transparent;color:#0a0a0a;box-shadow:inset 0 0 0 1.5px #9a9a9a}
+.tcat .chip.hit{box-shadow:0 0 0 3px #ffd400!important}
+.tnone{font-weight:600;color:var(--red)}
+@media(max-width:640px){.tfil{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(-1*max(5vw,16px));padding:4px max(5vw,16px) 10px;scrollbar-width:none}.tfil button{flex:none}.tcat.wide{grid-column:auto}.tcat::after{font-size:96px}}
+.tip{position:fixed;z-index:60;left:0;top:0;width:min(300px,calc(100vw - 16px));background:#0a0a0a;color:#f5f5f5;border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.45;box-shadow:0 14px 30px rgba(0,0,0,.3);pointer-events:none;opacity:0;transform:translateY(4px);transition:opacity .15s,transform .15s}
+.tip.on{opacity:1;transform:none}
+.tip b{display:block;font-size:15px;margin-bottom:3px}
+.tip .k{display:block;font:600 11px "Geist Mono",monospace;text-transform:uppercase;color:#ff6a5f;margin-bottom:6px}
+.chip.more{background:#fff;color:var(--red);font-weight:700;text-decoration:none}
+.job a.more{color:inherit;font-weight:600;text-underline-offset:4px}
+.logo{text-decoration:none;color:inherit}
+/* photo sticker */
+.s.me-in{width:auto;height:1.55em;vertical-align:-.5em;margin:0 .04em;filter:drop-shadow(0 .06em .06em rgba(0,0,0,.3));transform:rotate(-6deg)}
+.s.me-in:hover,.s.me-in.pop{transform:rotate(4deg) scale(1.12)}
+.me-stk{position:relative;display:block;width:min(320px,78%);margin:0 0 28px 8px;padding:0;border:0;background:none;cursor:pointer;transform:rotate(-5deg);transition:transform .45s cubic-bezier(.3,1.6,.5,1);filter:drop-shadow(0 16px 18px rgba(0,0,0,.32))}
+.me-stk:hover{transform:rotate(2deg) scale(1.04)}
+.me-stk img{width:100%;height:auto;display:block}
+.me-stk .tag{position:absolute;right:-18px;bottom:22%;transform:rotate(9deg)}
+.stk.photo{filter:drop-shadow(0 10px 14px rgba(0,0,0,.3))}.stk.photo img{width:100%;height:auto;display:block;pointer-events:none}
+/* embedded apps */
+.embed{display:grid!important;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center;justify-content:center;padding:64px clamp(16px,5vw,72px) 48px;min-height:0!important}
+.device{position:relative;width:340px;height:700px;border-radius:52px;background:#0a0a0a;padding:12px;box-shadow:0 0 0 2px #333,0 40px 80px rgba(0,0,0,.55)}
+.device::before{content:"";position:absolute;top:22px;left:50%;width:92px;height:26px;margin-left:-46px;border-radius:20px;background:#0a0a0a;z-index:2;pointer-events:none}
+.device iframe,.device .poster{width:100%;height:100%;border:0;border-radius:40px;background:#fff;display:block;overflow:hidden}
+.poster{position:relative}.poster img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.poster .btn{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);white-space:nowrap}
+.etext{max-width:420px;color:#fff}
+.etext h4{font-size:clamp(26px,3vw,38px);font-weight:800;text-transform:uppercase;letter-spacing:-.04em;line-height:1;margin:14px 0 12px}
+.etext p{color:rgba(255,255,255,.85)}
+.etext .btn{background:#fff;color:#0a0a0a}
+.embed .live{background:#0a0a0a}
+/* timeline */
+.tl-cap{text-align:center;color:#fff!important}
+.tl-cap::before{content:"";display:block;width:14px;height:14px;border-radius:50%;background:var(--red);margin:0 auto 10px}
+.tl{position:relative;list-style:none;padding:24px 0;margin:12px 0}
+.tl::before,.tl .fill{content:"";position:absolute;left:50%;top:0;width:4px;margin-left:-2px;border-radius:2px;background:#262626;bottom:0}
+.tl .fill{bottom:auto;height:var(--p,0%);background:var(--red);z-index:0}
+.ti{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:110px;margin:0 0 36px}
+.ti:last-child{margin-bottom:0}
+.ti.L .tc{grid-column:1}.ti.R .tc{grid-column:2}
+.node{position:absolute;left:50%;top:6px;width:68px;height:68px;margin-left:-34px;border-radius:50%;background:#151515;box-shadow:0 0 0 4px #262626;display:grid;place-items:center;font-size:38px;z-index:1;transition:box-shadow .4s,background .4s,transform .4s cubic-bezier(.3,1.6,.5,1)}
+.node .s{cursor:default;margin:0}
+.ti.on .node{box-shadow:0 0 0 4px var(--red);background:#2a0503;transform:scale(1.08)}
+.ti.now .node::after{content:"";position:absolute;inset:-4px;border-radius:50%;box-shadow:0 0 0 4px var(--red);animation:ping 1.6s infinite}
+@keyframes ping{to{transform:scale(1.5);opacity:0}}
+.tc{position:relative;background:#151515;border-radius:20px;padding:22px 24px;transition:opacity .6s,transform .6s cubic-bezier(.2,.7,.3,1)}
+.tc::after{content:"";position:absolute;top:28px;width:16px;height:16px;background:#151515;transform:rotate(45deg)}
+.ti.L .tc::after{right:-8px}.ti.R .tc::after{left:-8px}
+.ti.on .tc{box-shadow:inset 0 0 0 1.5px rgba(225,6,0,.6)}
+.tc .when{color:#ff6a5f}
+.tc h4{font-size:24px;font-weight:800;text-transform:uppercase;letter-spacing:-.03em;margin:6px 0 10px}
+.tc ul{margin:0;padding-left:20px;color:#d4d4d4}.tc li{margin-bottom:6px}
+.tl.js .ti .tc{opacity:0;transform:translateY(28px)}
+.tl.js .ti.seen .tc{opacity:1;transform:none}
+@media(max-width:860px){.embed{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}.etext{max-width:520px}
+.tl::before,.tl .fill{left:34px}.ti{grid-template-columns:minmax(0,1fr)}.ti .tc,.ti.L .tc,.ti.R .tc{grid-column:1;margin-left:88px}.node{left:34px}.ti.L .tc::after,.ti.R .tc::after{left:-8px;right:auto}.tl-cap{text-align:left;padding-left:20px}.tl-cap::before{margin:0 0 10px 7px}}
+@media(max-width:600px){.device{width:300px;height:620px;border-radius:46px}.device iframe,.device .poster{border-radius:34px}.node{width:56px;height:56px;margin-left:-28px;font-size:30px}.ti .tc,.ti.L .tc,.ti.R .tc{margin-left:72px;padding:18px}}
+@media(max-width:860px){.about,.fit,.panel{grid-template-columns:minmax(0,1fr)}.cards{grid-template-columns:minmax(0,1fr)}.panel .art{display:none}}
+@media(max-width:600px){html{scroll-padding-top:110px}nav .links{order:3;width:100%;overflow-x:auto;flex-wrap:nowrap}nav .links a{flex:none}.logos{grid-template-columns:repeat(2,minmax(0,1fr))}.nums{grid-template-columns:minmax(0,1fr)}.job{grid-template-columns:minmax(0,1fr);gap:2px}.toggle{position:static;padding:52px 12px 0}.win .scr.g2{min-height:0}.road{position:relative;inset:auto;height:190px}.vanmsg{position:static;padding:4px 14px 18px}.play{min-height:860px}.play .mid{padding:240px 16px 230px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="gr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff5a4a"/><stop offset="1" stop-color="#b80500"/></linearGradient>
+    <linearGradient id="gk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3a3a"/><stop offset="1" stop-color="#0d0d0d"/></linearGradient>
+    <linearGradient id="gw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dcdcdc"/></linearGradient>
+    <radialGradient id="gb" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#cfcfcf"/></radialGradient>
+  </defs>
+  <symbol id="shoe" viewBox="0 0 64 64"><path d="M4 44c0-6 4-9 8-9l10-2 8-13c1-2 4-3 6-1l6 6c3 3 7 5 12 6 4 1 6 4 6 8v5H4z" fill="url(#gr)"/><path d="M4 49h56v3c0 2-2 4-4 4H8c-2 0-4-2-4-4z" fill="url(#gw)"/><path d="M14 43c10 1 20-1 30-7" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M31 24l5 3M29 28l5 3M27 32l5 3" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><path d="M38 19c3 0 6 2 8 5" stroke="#ff9d93" stroke-width="2" fill="none" stroke-linecap="round"/></symbol>
+  <symbol id="watch" viewBox="0 0 64 64"><rect x="22" y="2" width="20" height="16" rx="4" fill="url(#gk)"/><rect x="22" y="46" width="20" height="16" rx="4" fill="url(#gk)"/><rect x="12" y="13" width="40" height="38" rx="12" fill="url(#gk)"/><rect x="16" y="17" width="32" height="30" rx="9" fill="url(#gr)"/><path d="M20 33h6l3-6 4 12 3-6h8" stroke="#fff" stroke-width="2.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/><rect x="52" y="27" width="4" height="10" rx="2" fill="#555"/><path d="M19 21c3-2 8-2 12-1" stroke="#ff9d93" stroke-width="2" fill="none" stroke-linecap="round"/></symbol>
+  <symbol id="bib" viewBox="0 0 64 64"><rect x="6" y="12" width="52" height="40" rx="6" fill="url(#gw)" transform="rotate(-6 32 32)"/><g transform="rotate(-6 32 32)"><circle cx="13" cy="19" r="3" fill="#9a9a9a"/><circle cx="51" cy="19" r="3" fill="#9a9a9a"/><text x="32" y="42" text-anchor="middle" font-family="Geist,sans-serif" font-weight="900" font-size="15" fill="#e10600">21.1</text><rect x="14" y="45" width="36" height="3" fill="#0a0a0a"/></g></symbol>
+  <symbol id="van" viewBox="0 0 64 64"><rect x="4" y="16" width="40" height="30" rx="4" fill="url(#gw)"/><path d="M44 24h8l8 9v13H44z" fill="url(#gr)"/><rect x="46" y="27" width="7" height="7" rx="1.5" fill="#bfe3ff"/><rect x="8" y="20" width="32" height="20" rx="2" fill="#0a0a0a"/><rect x="10" y="22" width="9" height="16" fill="#e10600"/><rect x="20" y="22" width="9" height="16" fill="#ffd400"/><rect x="30" y="22" width="8" height="16" fill="#ff7a6e"/><circle cx="15" cy="47" r="6" fill="#0a0a0a"/><circle cx="15" cy="47" r="2.4" fill="#ccc"/><circle cx="50" cy="47" r="6" fill="#0a0a0a"/><circle cx="50" cy="47" r="2.4" fill="#ccc"/></symbol>
+  <symbol id="ball" viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" fill="url(#gb)"/><path d="M32 20l10 7-4 12H26l-4-12z" fill="#0a0a0a"/><path d="M32 20V8M42 27l11-4M38 39l7 10M26 39l-7 10M22 27l-11-4" stroke="#0a0a0a" stroke-width="2.4"/></symbol>
+  <symbol id="bolt" viewBox="0 0 64 64"><path d="M36 4L12 36h16l-4 24 26-34H34z" fill="#ffd400" stroke="#0a0a0a" stroke-width="3" stroke-linejoin="round"/></symbol>
+  <symbol id="chat" viewBox="0 0 64 64"><path d="M8 14c0-4 3-7 7-7h34c4 0 7 3 7 7v22c0 4-3 7-7 7H28l-12 11v-11h-1c-4 0-7-3-7-7z" fill="url(#gr)"/><circle cx="22" cy="25" r="3.5" fill="#fff"/><circle cx="32" cy="25" r="3.5" fill="#fff"/><circle cx="42" cy="25" r="3.5" fill="#fff"/></symbol>
+  <symbol id="rocket" viewBox="0 0 64 64"><path d="M32 4c10 8 14 20 12 34H20C18 24 22 12 32 4z" fill="url(#gw)"/><circle cx="32" cy="24" r="6" fill="#bfe3ff" stroke="#0a0a0a" stroke-width="2.4"/><path d="M20 30l-9 12 9 0zM44 30l9 12-9 0z" fill="url(#gr)"/><path d="M26 40h12l-6 18z" fill="#ffd400"/></symbol>
+  <symbol id="cv" viewBox="0 0 64 64"><rect x="12" y="6" width="40" height="52" rx="5" fill="url(#gw)" stroke="#0a0a0a" stroke-width="2.4"/><circle cx="24" cy="20" r="6" fill="#e10600"/><path d="M34 17h12M34 23h9M20 34h26M20 40h26M20 46h18" stroke="#0a0a0a" stroke-width="2.6" stroke-linecap="round"/></symbol>
+</svg>
+
+<nav aria-label="Main" class="r">
+  <a class="me" href="#top">Kushagra Dwivedi</a>
+  <div class="links mono"><a href="#about">About</a><a href="#toolbox">Skills</a><a href="#work">Work</a><a href="#fit">Fit check</a><a href="#contact">Contact</a><span class="km mono" id="km">0.0 km</span></div>
+  <a class="btn" href="#contact">Let's talk</a>
+  <i class="prog" id="prog" aria-hidden="true"></i>
+</nav>
+
+<header class="band hero center r" id="top">
+  <div class="wrap">
+    <h1>Backends that <svg class="s" role="img" aria-label="running shoe"><use href="#shoe"/></svg> run<br>faster than <span style="white-space:nowrap"><img class="s me-in" src="me-sticker.png" alt="Kushagra" width="576" height="600"> I do!</span></h1>
+    <p class="lead">I'm Kushagra, a backend engineer in Bengaluru. Five-plus years building <strong>real-time, distributed systems</strong> in Java, Spring Boot and AWS. After hours I build <a class="stx" href="#polyathlete">PolyAthlete →</a> and <a class="stx" href="#pixyvan">PixyVan →</a></p>
+    <div class="row">
+      <button class="btn red" id="dl" type="button">Download resume <svg viewBox="0 0 64 64" aria-hidden="true"><use href="#cv"/></svg></button>
+      <a class="btn" href="#fit">Hiring? Check the fit</a>
+    </div>
+    <p class="mono" style="margin-top:96px">Companies I've built with</p>
+    <div class="logos" id="logos"></div>
+  </div>
+</header>
+
+<section class="band r" id="about" style="padding-top:0">
+  <div class="wrap about">
+    <div>
+      <button type="button" class="me-stk" id="meStk" aria-label="A sticker of Kushagra; tap to wiggle"><img src="me-sticker.png" alt="Kushagra smiling, in a navy polo" width="600" height="624"><span class="tag">That's me!</span></button>
+      <h2>Hi, I'm <svg class="s" role="img" aria-label="smartwatch"><use href="#watch"/></svg> Kush.</h2>
+      <div class="nums">
+        <div class="num"><b>5+</b><span>years in backend</span></div>
+        <div class="num"><b>&lt;1s</b><span>average streaming latency shipped</span></div>
+        <div class="num"><b>~100</b><span>PolyAthlete beta testers</span></div>
+      </div>
+    </div>
+    <div>
+      <p class="big">I build the plumbing that <strong>has to be fast</strong>: event-driven services, live data streams and APIs that don't flinch under load.</p>
+      <p style="color:var(--grey)">Today I'm a Senior Technology Associate at Publicis Sapient. Before that, Tredence, Whyminds.ai and Infosys. I like problems where hardware, data and people meet in real time, which is how <a class="stx" href="#polyathlete">a half marathon turned into a startup →</a></p>
+      <div class="chips" aria-label="Favourite tools"><span class="chip">Java</span><span class="chip">Spring Boot</span><span class="chip">AWS</span><span class="chip">GraphQL</span><span class="chip">WebSockets</span><span class="chip">Redis Pub/Sub</span><span class="chip">PostgreSQL</span><span class="chip">Kotlin</span><span class="chip">RAG + LLMs</span><a class="chip more" href="#toolbox">See all of it</a></div>
+    </div>
+  </div>
+  <div class="wrap" style="margin-top:72px">
+    <p class="mono">Experience</p>
+    <div class="jobs" id="jobs"></div>
+  </div>
+</section>
+
+<section class="band w" id="toolbox">
+  <div class="wrap">
+    <h2>Everything I've <svg class="s" role="img" aria-label="lightning bolt"><use href="#bolt"/></svg> touched</h2>
+    <p class="lead" style="margin-left:0;text-align:left"><b id="tcount">0</b> tools and technologies from jobs, side projects and late nights. Filter by area or search, and <button type="button" class="stx red" id="tryTip">hover or tap any tool</button> to see where and how I used it.</p>
+    <div class="tbar">
+      <label class="tsearch"><svg viewBox="0 0 24 24" fill="none" stroke="#0a0a0a" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><input type="search" id="tq" placeholder="Search, e.g. Kafka, Swift, Redis" aria-label="Search technologies"></label>
+      </div>
+    <div class="tfil" id="tfil" role="group" aria-label="Filter by area"></div>
+    <div class="tlegend"><span><i class="lj"></i>Filled: used at work</span><span><i class="ls"></i>Outlined: side projects</span><span>Hover or tap a tool for the story</span></div>
+    <div class="tgrid" id="tgrid"></div>
+    <p class="tnone" id="tnone" hidden>Not in my toolbox yet. <a class="stx red" href="#contact">Ask me how fast I can learn it →</a></p>
+  </div>
+</section>
+
+<section class="band dark" id="work">
+  <div class="wrap">
+    <h2 class="center">Side projects <svg class="s" role="img" aria-label="lightning bolt"><use href="#bolt"/></svg> that<br>left the <svg class="s" role="img" aria-label="van"><use href="#van"/></svg> garage</h2>
+
+    <div class="win" id="polyathlete">
+      <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="scr g1 embed">
+        <div class="device"><iframe data-live="https://polyathlete.live/" title="polyathlete.live, live preview" loading="lazy" referrerpolicy="no-referrer"></iframe><a class="poster" href="https://polyathlete.live/" hidden><img src="apps/polyathlete-preview.jpg" alt="The polyathlete.live home page on a phone" width="390" height="800"><span class="btn red">Open polyathlete.live</span></a></div>
+        <div class="etext"><span class="live">LIVE PREVIEW</span><h4>polyathlete.live, running right here</h4><p>Scroll and tap inside the phone. <strong>This is the real site, not a picture of it.</strong></p><a class="btn" href="https://polyathlete.live/">Open full site</a></div>
+      </div>
+    </div>
+    <div class="ptitle"><h3>PolyAthlete</h3><span class="mono">I wanted my friends to watch my first half marathon, live. So I built Twitch for athletes.</span></div>
+    <p style="color:#bdbdbd;margin-top:18px;max-width:760px">It began in August 2026 while I trained for my first half marathon. Today it's a multi-sport platform for live broadcasting, community and AI coaching: <a class="stx red" href="https://polyathlete.live">polyathlete.live ↗</a></p>
+    <p class="mono tl-cap" style="margin-top:56px">Start line · August 2026</p>
+    <ol class="tl" id="tl" aria-label="PolyAthlete timeline"><i class="fill" aria-hidden="true"></i></ol>
+    <p class="mono tl-cap">Finish line · public launch</p>
+
+    <div class="win" id="pixyvan">
+      <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="scr g2" style="display:block">
+        <div class="toggle" role="group" aria-label="Compare ways to advertise">
+          <button type="button" aria-pressed="false" data-m="solo">One brand</button>
+          <button type="button" aria-pressed="true" data-m="share">Shared van</button>
+          <button type="button" data-m="drive">Drive to the crowd</button>
+        </div>
+        <div class="road"><svg id="road" viewBox="0 0 800 260" preserveAspectRatio="xMidYMax meet" aria-label="A photo sticker of an LED advertising van whose screen cycles through brand ads"></svg></div>
+        <p class="vanmsg" id="vanmsg"></p>
+      </div>
+    </div>
+    <div class="ptitle"><h3>PixyVan</h3><span class="mono">I put four brands on one van, so going offline costs a fraction of a hoarding.</span></div>
+    <div class="cards">
+      <div class="card"><h4>The gap</h4><p>Online brands grow fast on the internet, but going offline is out of reach. Hoardings and outdoor media carry a ticket price <strong>only big budgets can pay</strong>.</p></div>
+      <div class="card"><h4>The waste</h4><p>Mobile advertising vans <strong>sit idle most of the year</strong>. They get booked in bursts for election campaigns, prices get hiked, and the industry runs on phone calls and paperwork.</p></div>
+      <div class="card"><h4>The fix</h4><p>PixyVan lets brands <strong>share one van's screen</strong>, deploys vans where they get the most visibility, and takes the paperwork out of booking.</p></div>
+    </div>
+    <div class="win">
+      <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="scr g2 embed">
+        <div class="device"><iframe data-own="apps/pixyvan/index.html" title="PixyVan app, interactive preview" loading="lazy"></iframe></div>
+        <div class="etext"><span class="live">TRY THE APP</span><h4>Book a van in under a minute</h4><p>This is my PixyVan customer app, running in demo mode. <strong>Tap through:</strong> pick an area on the map, choose a van and a plan, upload your ad and watch it go live. <strong>Nothing is charged and nothing is saved.</strong></p><a class="btn" href="apps/pixyvan/index.html" target="_blank" rel="noopener">Open full screen</a></div>
+      </div>
+    </div>
+
+    <div class="win">
+      <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="scr g3" style="min-height:240px"><div style="font:600 clamp(18px,3vw,30px) 'Geist Mono';color:#fff;text-align:center;padding:40px 20px">http.request → <span style="color:#ffd400">dio</span>.request()</div></div>
+    </div>
+    <div class="ptitle"><h3>API Dash</h3><span class="mono">I swapped the HTTP engine of an open-source API client.</span></div>
+    <p style="color:#bdbdbd;margin-top:18px;max-width:760px">I led the migration of API Dash's core HTTP request engine to the Dio library, for better reliability, error handling and extensibility. <a class="stx red" href="https://github.com/foss42/apidash/pull/836">See the pull request ↗</a></p>
+  </div>
+</section>
+
+<section class="band center w" id="fit">
+  <div class="wrap">
+    <h2>Hiring? <svg class="s" role="img" aria-label="resume"><use href="#cv"/></svg> check<br>the fit!</h2>
+    <p class="lead"><a class="stx red" href="#jd" id="pasteJd">Paste a job description</a> or drop a .txt file. You'll get a <strong>fit score</strong> against my experience and the reasons: what matches, with evidence, and where the gaps are.</p>
+    <div class="fit">
+      <div>
+        <div class="drop" id="drop">
+          <label for="jd" class="mono">Job description</label>
+          <textarea id="jd" placeholder="Paste the job description here, or drop a .txt or .md file on this box."></textarea>
+          <div class="bar2">
+            <button type="button" class="btn red" id="go">Check my fit</button>
+            <button type="button" class="btn ghost" id="stop" hidden>Stop</button>
+            <label class="btn ghost" for="jdfile">Choose file</label>
+            <input type="file" id="jdfile" accept=".txt,.md,text/plain" hidden>
+            <button type="button" class="btn ghost" id="sampleJd">Try a sample</button>
+            <small class="mono" id="count">0 words</small>
+          </div>
+        </div>
+        <p style="font-size:14px;color:var(--grey);margin-top:10px">The job description is checked in your browser, or by Claude on your own account when available. <strong>Nothing is stored or sent to me.</strong></p>
+      </div>
+      <div class="res" id="res" aria-live="polite"><div class="empty">Your fit report shows up here.</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="play r" id="contact" aria-label="Contact">
+  <div id="board"></div>
+  <div class="mid">
+    <h2>Shipping code<br>since 2021</h2>
+    <div class="row" style="margin-top:28px">
+      <a class="btn" href="mailto:kush.villia@gmail.com">Let's connect</a>
+      <button type="button" class="btn ghost" id="copy">Copy email</button>
+      <button type="button" class="btn red" id="dl2">Resume</button>
+    </div>
+    <div class="contact"><span>kush.villia@gmail.com</span><span>Bengaluru, India</span></div>
+    <p class="mono" style="margin-top:26px">Psst: <strong>the stickers are throwable</strong> <button type="button" id="tidy" class="btn ghost" style="min-height:36px;padding:6px 14px;font-size:12px;margin-left:6px">Tidy up</button></p>
+  </div>
+</section>
+<footer class="mono" style="color:#bdbdbd"><span>© 2026 Kushagra Dwivedi</span><span>You ran <b id="kmEnd">21.1</b> km to get here</span><a href="https://polyathlete.live">polyathlete.live</a></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2200)};
+
+/* headline stickers spin when clicked */
+document.querySelectorAll('h1 .s,h2 .s').forEach(s=>s.addEventListener('click',()=>{s.classList.add('pop');s.animate([{transform:'rotate(0)'},{transform:'rotate(360deg) scale(1.3)'},{transform:'rotate(360deg)'}],{duration:reduce?1:700,easing:'cubic-bezier(.3,1.4,.5,1)'});setTimeout(()=>s.classList.remove('pop'),700)}));
+
+/* scroll progress as a half marathon */
+const onScroll=()=>{const h=document.documentElement.scrollHeight-innerHeight;const p=h>0?Math.min(1,scrollY/h):0;$('#prog').style.width=p*100+'%';$('#km').textContent=(p*21.1).toFixed(1)+' km'};
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+/* confetti */
+const burst=(x,y)=>{if(reduce)return;const cs=['#e10600','#ffd400','#0a0a0a','#ff7a6e'];for(let i=0;i<40;i++){const c=document.createElement('i');c.className='confetti';c.style.background=cs[i%4];c.style.left=x+'px';c.style.top=y+'px';document.body.appendChild(c);const dx=(Math.random()-.5)*360,dy=-Math.random()*300-80;c.animate([{transform:'translate(0,0) rotate(0)',opacity:1},{transform:`translate(${dx}px,${dy+400}px) rotate(${Math.random()*720}deg)`,opacity:0}],{duration:1200+Math.random()*600,easing:'cubic-bezier(.2,.6,.4,1)'}).onfinish=()=>c.remove()}};
+
+/* resume download: artifact capability first, plain link otherwise */
+const FILE='Kushagra_Dwivedi_Resume.pdf';let dlCap=null;
+if(window.claude&&claude.use)claude.use('downloads').then(d=>dlCap=d).catch(()=>{});
+const download=async e=>{const r=e.currentTarget.getBoundingClientRect();burst(r.left+r.width/2,r.top);
+  try{if(dlCap){const b=await (await fetch(FILE)).blob();await dlCap.save({filename:FILE,data:b});toast('Resume on its way');return}}catch(err){toast('Download was cancelled');return}
+  const l=document.createElement('a');l.href=FILE;l.download=FILE;document.body.appendChild(l);l.click();l.remove();toast('Resume on its way')};
+$('#dl').addEventListener('click',download);$('#dl2').addEventListener('click',download);
+$('#copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText('kush.villia@gmail.com');toast('Email copied')}catch(e){toast('Copy failed, the address is below')}});
+
+/* companies: official logos from each company's website, in logos/ */
+const jobs=[
+ {id:'publicis-sapient',n:'Publicis Sapient',lg:'logos/publicis-sapient.svg',r:'Senior Technology Associate',d:'Oct 2025 to now',p:'GraphQL schema governance and deployment control for AWS AppSync; serverless GraphQL APIs with Lambda and Cognito for a multi-region vehicle catalogue.'},
+ {id:'tredence',n:'Tredence',lg:'logos/tredence.svg',r:'Senior Software Engineer',d:'Jul 2024 to Oct 2025',p:'Event-driven Redshift streaming over SQS and WebSockets under one second; a RAG feedback bot that cut manual effort 70%; monolith to microservices, scalability up 50%.'},
+ {id:'whyminds',n:'Whyminds.ai',lg:'logos/whyminds.png',r:'Software Engineer',d:'Jan 2024 to Jul 2024',p:'A unified email, SMS and in-app notifications hub on ActiveMQ and WebSockets, faults down 50%; JWT and RBAC security; MongoDB reads 30 to 50% faster.'},
+ {id:'infosys',n:'Infosys',lg:'logos/infosys.svg',r:'Backend Engineer',d:'Jun 2021 to Dec 2023',p:'A Spring Boot performance dashboard over 8,000+ servers across Azure, AWS, OCI and on-prem for 10+ teams; downtime down 70%.'}];
+$('#logos').innerHTML=jobs.map(j=>`<a class="logo" href="work/${j.id}.html"><span class="mk"><img alt="${j.n}" src="${j.lg}"></span><small>${j.r}<br>${j.d}</small></a>`).join('');
+$('#jobs').innerHTML=jobs.map(j=>`<div class="job"><div class="mono" style="padding-top:4px">${j.d}</div><div><h4>${j.r}, ${j.n}</h4><p>${j.p} <a class="stx" href="work/${j.id}.html">Read the full story →</a></p></div></div>`).join('');
+
+/* photo sticker wiggles */
+$('#meStk').addEventListener('click',e=>{const b=e.currentTarget;if(!reduce)b.animate([{transform:'rotate(-5deg)'},{transform:'rotate(8deg) scale(1.08)'},{transform:'rotate(-12deg) scale(1.05)'},{transform:'rotate(-5deg)'}],{duration:600,easing:'ease-in-out'});const r=b.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/3)});
+
+/* footer sticker playground */
+const board=$('#board'),play=$('#contact');
+const ST=[{p:'me-sticker.png',w:150},{u:'shoe',w:120},{u:'watch',w:96},{u:'bib',w:120},{u:'van',w:130},{u:'ball',w:84},{u:'chat',w:90},{u:'rocket',w:92},{t:'Java + Spring Boot',c:''},{t:'Real-time nerd',c:'r'},{t:'Half marathoner',c:''},{t:'Founder ×2',c:'r'}];
+board.innerHTML=ST.map(s=>s.p?`<div class="stk photo" style="width:${s.w}px"><img src="${s.p}" alt="" width="600" height="624"></div>`:s.u?`<div class="stk" style="width:${s.w}px;height:${s.w}px"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#${s.u}"/></svg></div>`:`<div class="stk tag ${s.c}">${s.t}</div>`).join('');
+const stks=[...board.querySelectorAll('.stk')];
+const SPOTS=[[.68,.6],[.06,.08],[.86,.1],[.1,.6],[.82,.6],[.3,.05],[.66,.04],[.2,.32],[.02,.4],[.8,.88],[.12,.88],[.86,.34]];
+const scatter=()=>{play.style.minHeight='';const W=play.clientWidth,H=play.clientHeight,mob=W<600;stks.forEach((s,i)=>{if(!SPOTS[i])return;let [fx,fy]=SPOTS[i];let x=fx*W,y=mob?(fy<.5?fy/.4*150+8:H-200+(fy-.6)/.3*110):fy*H;if(s.classList.contains('photo')){s.style.width=mob?'110px':'150px';if(mob){x=W/2-55;y=H-185;s.style.zIndex=6}}s.style.left=Math.max(4,Math.min(x,W-s.offsetWidth-4))+'px';s.style.top=Math.max(4,Math.min(y,H-s.offsetHeight-4))+'px';s.style.transform=`rotate(${[6,-10,8,-6,5,12,-8,10,-4,6,-7,4][i]}deg)`})};
+let neat=false;
+const neatLayout=()=>{const W=play.clientWidth,mid=play.querySelector('.mid'),gap=14,pad=16;
+ stks.forEach(s=>{if(s.classList.contains('photo'))s.style.width='120px'});
+ const rows=[[]];let rw=0;stks.forEach(s=>{const w=s.offsetWidth;if(rw+w>W-pad*2&&rows[rows.length-1].length){rows.push([]);rw=0}rows[rows.length-1].push(s);rw+=w+gap});
+ let y=mid.offsetTop+mid.offsetHeight+8;
+ rows.forEach(r=>{const tw=r.reduce((n,s)=>n+s.offsetWidth,0)+gap*(r.length-1);let x=Math.max(pad,(W-tw)/2),h=0;r.forEach(s=>{s.style.left=x+'px';s.style.top=y+(Math.max(...r.map(t=>t.offsetHeight))-s.offsetHeight)/2+'px';s.style.transform='rotate(0)';x+=s.offsetWidth+gap;h=Math.max(h,s.offsetHeight)});y+=h+gap});
+ play.style.minHeight=(y+16)+'px'};
+const tidy=()=>neat?neatLayout():scatter();
+const glide=()=>{stks.forEach(s=>s.classList.add('glide'));setTimeout(()=>stks.forEach(s=>s.classList.remove('glide')),650)};
+tidy();
+$('#tidy').addEventListener('click',e=>{neat=!neat;e.currentTarget.textContent=neat?'Scatter them':'Tidy up';glide();tidy();if(neat){const b=play.getBoundingClientRect();if(b.bottom>innerHeight)play.scrollIntoView({block:'end',behavior:reduce?'auto':'smooth'})}});
+const ro=new ResizeObserver(()=>tidy());ro.observe(play);
+let z=5;
+stks.forEach(s=>{let sx,sy,ox,oy,vx=0,vy=0,lx,ly;
+ s.addEventListener('pointerdown',e=>{ro.disconnect();s.setPointerCapture(e.pointerId);sx=e.clientX;sy=e.clientY;ox=s.offsetLeft;oy=s.offsetTop;lx=sx;ly=sy;vx=vy=0;s.style.zIndex=++z;s.style.transform='rotate(0) scale(1.1)'});
+ s.addEventListener('pointermove',e=>{if(!s.hasPointerCapture(e.pointerId))return;vx=e.clientX-lx;vy=e.clientY-ly;lx=e.clientX;ly=e.clientY;s.style.left=ox+e.clientX-sx+'px';s.style.top=oy+e.clientY-sy+'px'});
+ s.addEventListener('pointerup',()=>{s.style.transform=`rotate(${Math.max(-15,Math.min(15,vx))}deg)`;let x=s.offsetLeft,y=s.offsetTop;const W=play.clientWidth-s.offsetWidth,H=play.clientHeight-s.offsetHeight;
+  const fly=()=>{x+=vx;y+=vy;vx*=.92;vy*=.92;if(x<0||x>W){vx=-vx;x=Math.max(0,Math.min(W,x))}if(y<0||y>H){vy=-vy;y=Math.max(0,Math.min(H,y))}s.style.left=x+'px';s.style.top=y+'px';if(!reduce&&Math.abs(vx)+Math.abs(vy)>.5)requestAnimationFrame(fly)};fly()})});
+
+/* PolyAthlete phases */
+const phases=[
+ {t:'The prototype',w:'Phase 1 · August 2026',a:'watch',b:['Training for my first half marathon, I wanted friends to follow along live.','Streamed heart rate, pace and GPS from a Samsung watch to my phone.','Broadcast the run to friends over WebSockets.']},
+ {t:'Redesign and stabilise',w:'Phase 2',a:'shoe',b:['Rebuilt the app and hardened it for real runs.','<strong>Key call: go native.</strong> The app talks to low-level sensors, so it needed native control.','Added 3D avatar models and made them run with the data.','Expanded the backend (Spring Boot, PostgreSQL, Redis Pub/Sub) to carry much more than one run.']},
+ {t:'AI coach and community',w:'Phase 3',a:'chat',b:['Added an AI training chatbot that plans and adjusts training.','Post-run analysis of every workout.','Community chat and social features so athletes train together.']},
+ {t:'More sports, same phone',w:'Phase 4',a:'ball',b:['Looked for new use cases beyond running.','Football heat maps: GPS vests are expensive, but <strong>a phone has the same sensors</strong>.','Turned the phone into a match tracker for load, movement and heat maps.']},
+ {t:'Getting ready to launch',w:'Phase 5 · now',a:'rocket',b:['Polishing, testing and preparing for public release.','About 100 beta testers across three product iterations so far.']}];
+const tl=$('#tl');
+tl.insertAdjacentHTML('beforeend',phases.map((p,i)=>`<li class="ti ${i%2?'R':'L'}${i===phases.length-1?' now':''}"><div class="node"><svg class="s" aria-hidden="true"><use href="#${p.a}"/></svg></div><div class="tc"><span class="mono when">${p.w}</span><h4>${p.t}</h4><ul>${p.b.map(x=>`<li>${x}</li>`).join('')}</ul></div></li>`).join(''));
+tl.classList.add('js');
+const tis=[...tl.querySelectorAll('.ti')];
+const tlScroll=()=>{const r=tl.getBoundingClientRect(),m=innerHeight*.6;tl.style.setProperty('--p',Math.max(0,Math.min(1,(m-r.top)/r.height))*100+'%');tis.forEach(t=>{const y=t.getBoundingClientRect().top;t.classList.toggle('on',y<m);if(y<innerHeight*.92)t.classList.add('seen')})};
+addEventListener('scroll',tlScroll,{passive:true});addEventListener('resize',tlScroll);tlScroll();
+
+/* embedded apps: the claude.ai viewer blocks other sites in frames, so show a snapshot there */
+const inViewer=!!window.claude;
+document.querySelectorAll('iframe[data-live]').forEach(f=>{if(inViewer){f.remove();document.querySelectorAll('.poster').forEach(p=>p.hidden=false)}else f.src=f.dataset.live});
+document.querySelectorAll('iframe[data-own]').forEach(f=>f.src=f.dataset.own);
+
+/* PixyVan scene */
+const road=$('#road');
+const brands=[['#e10600','Your brand','Your ad, on the street'],['#ffd400','Café','20% off coffee'],['#0a0a0a','Gym','First week free'],['#ff7a6e','Store','Weekend sale']];
+/* screen of the van photo sticker, in scene units */
+/* measured from van-sticker.png: the white screen housing spans x 308..919, y 31..362 (to the seam above the skirt).
+   Scene = 180 + x*0.4583, 16 + y*0.4583. The screen sits inside it with the same margin M on every side. */
+const HX=321.2,HY=30.2,HW=280,HH=151.7,M=5.5;
+const SX=HX+M,SY=HY+M,SW=HW-2*M,SH=HH-2*M,SLOPE=0;
+const SCR=`${SX},${SY} ${SX+SW},${SY+SLOPE} ${SX+SW},${SY+SH} ${SX},${SY+SH}`;
+let slideT=0;
+const draw=m=>{clearInterval(slideT);const slots=m==='solo'?[brands[0]]:brands;const sw=300/slots.length;
+ road.innerHTML=`${[40,170,600,700].map((x,i)=>`<rect x="${x}" y="${60+i%2*40}" width="80" height="${150-i%2*40}" rx="4" fill="rgba(0,0,0,.22)"/>`).join('')}
+ ${[250,330,520].map(x=>`<g fill="rgba(0,0,0,.35)"><circle cx="${x}" cy="150" r="9"/><rect x="${x-8}" y="160" width="16" height="40" rx="6"/></g>`).join('')}
+ <rect x="0" y="210" width="800" height="50" fill="rgba(0,0,0,.45)"/><g stroke="rgba(255,255,255,.7)" stroke-width="4" stroke-dasharray="30 26"><line x1="0" y1="236" x2="800" y2="236"/></g>
+ <g id="van" style="transform:translateX(${m==='drive'?-600:0}px)"><ellipse cx="400" cy="232" rx="210" ry="9" fill="rgba(0,0,0,.35)"/><image href="van-sticker.png" x="180" y="16" width="440" height="240.6"/>
+ <defs><clipPath id="vscr"><polygon points="${SCR}"/></clipPath><linearGradient id="hous" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eceef0"/><stop offset="1" stop-color="#d3d6da"/></linearGradient><pattern id="led" width="3" height="3" patternUnits="userSpaceOnUse"><rect width="3" height="3" fill="none"/><circle cx="1.5" cy="1.5" r=".55" fill="#000" opacity=".35"/></pattern></defs>
+ <rect x="${HX}" y="${HY}" width="${HW}" height="${HH}" rx="2.5" fill="url(#hous)"/><rect x="${HX}" y="${HY}" width="${HW}" height="${HH}" rx="2.5" fill="none" stroke="rgba(0,0,0,.18)" stroke-width=".6"/><polygon points="${SCR}" fill="#0a0a0a"/><g clip-path="url(#vscr)"><g id="slides">${[...slots,...(slots.length>1?[slots[0]]:[])].map((b,i)=>{const fg=b[0]==='#ffd400'?'#0a0a0a':'#fff';return`<g transform="translate(${i*SW} 0)"><rect x="${SX}" y="${SY}" width="${SW}" height="${SH}" fill="${b[0]==='#0a0a0a'?'#2b2b2b':b[0]}"/><text x="${SX+SW/2}" y="${SY+SH/2+4}" text-anchor="middle" font-family="Geist" font-weight="800" font-size="30" letter-spacing="-.8" fill="${fg}">${b[1].toUpperCase()}</text><text x="${SX+SW/2}" y="${SY+SH/2+26}" text-anchor="middle" font-family="Geist" font-weight="600" font-size="13" fill="${fg}">${b[2]}</text>${slots.length>1?`<text x="${SX+SW/2}" y="${SY+SH-12}" text-anchor="middle" font-family="Geist Mono" font-weight="600" font-size="10" fill="${fg}" opacity=".7">AD ${(i%slots.length)+1} OF ${slots.length}</text>`:''}</g>`}).join('')}</g><rect x="${SX}" y="${SY}" width="${SW}" height="${SH}" fill="url(#led)"/><rect x="${SX}" y="${SY}" width="${SW}" height="${SH*.45}" fill="#fff" opacity=".06"/></g><polygon points="${SCR}" fill="none" stroke="#1a1a1a" stroke-width="1.2"/>
+ ${slots.length>1?slots.map((b,i)=>`<circle class="vdot" cx="${SX+SW/2-(slots.length-1)*9+i*18}" cy="${SY+SH+12}" r="3.5" fill="${i?'#9a9a9a':'#e10600'}"/>`).join(''):''}</g>`;
+ $('#vanmsg').textContent=m==='solo'?'One brand pays for the whole van, the whole day. That price keeps small brands online.':m==='share'?'Four brands take turns on one screen and split the cost. Every one gets seen; nobody pays for an empty van.':'Vans go where the crowd is, when it is there, and booking happens in the app with no paperwork.';
+ document.querySelectorAll('[data-m]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));
+ if(slots.length>1){let k=0;const g=$('#slides'),n=slots.length,dots=[...road.querySelectorAll('.vdot')];slideT=setInterval(()=>{if(!g.isConnected)return clearInterval(slideT);k++;g.style.transition=reduce?'none':'transform .7s cubic-bezier(.65,0,.25,1)';g.style.transform=`translateX(${-k*SW}px)`;dots.forEach((d,i)=>d.setAttribute('fill',i===k%n?'#e10600':'#cfcfcf'));if(k===n){setTimeout(()=>{g.style.transition='none';g.style.transform='translateX(0)';k=0},reduce?0:720)}},2200)}};
+const fitScene=()=>road.setAttribute('viewBox',innerWidth<600?'165 0 470 260':'0 0 800 260');fitScene();addEventListener('resize',fitScene);
+draw('share');
+document.querySelectorAll('[data-m]').forEach(b=>b.addEventListener('click',()=>{const m=b.dataset.m;draw(m);if(m==='drive')setTimeout(()=>{const v=$('#van');if(v)v.style.transform='translateX(0)'},60)}));
+
+/* job fit check */
+const PROFILE=`Kushagra Dwivedi, Bengaluru, India. Backend engineer, 5+ years (since June 2021).
+Skills: Java, SQL, Python; Spring Boot, REST APIs, GraphQL, microservices, serverless APIs; Redis, AWS SQS, ActiveMQ, WebSockets (STOMP), Redis Pub/Sub, event-driven architecture; PostgreSQL, MySQL, MongoDB, Amazon Redshift; AWS (AppSync, Lambda, Cognito, SQS, Redshift), Microsoft Azure, Google Cloud Platform, Firebase; RAG, LLM integration, Llama 3, Gemini API, Databricks, Streamlit; Kotlin, Jetpack Compose (Android); JWT, RBAC.
+Senior Technology Associate, Publicis Sapient (Oct 2025 to now): GraphQL schema governance and deployment control plane for AWS AppSync (schema diffing, breaking-change detection, resolver governance); serverless GraphQL APIs with AppSync, Lambda, Cognito for Nissan's multi-region vehicle catalogue; production debugging, API performance, AWS deployment architecture.
+Senior Software Engineer, Tredence (Jul 2024 to Oct 2025): event-driven streaming app turning user filters into Redshift queries, queued via SQS, streamed over WebSockets, average latency under 1 s; RAG GenAI chatbot (Llama 3, Databricks, Streamlit) cutting manual effort 70%; led monolith to microservices migration of a Data Delivery API, scalability up 50%; clients Informa, VyStar Credit Union, P&G.
+Software Engineer, Whyminds.ai (Jan 2024 to Jul 2024): unified notifications hub (email, SMS, in-app) on ActiveMQ and WebSockets, faults down 50%; Spring Boot REST APIs, JWT auth, RBAC; MongoDB indexing, reads 30-50% faster; mentored juniors.
+Backend Engineer, Infosys (Jun 2021 to Dec 2023): Spring Boot performance dashboard for 10+ teams over 8,000+ servers on Azure, AWS, OCI, on-prem; downtime down 70%.
+Founder, PolyAthlete (Aug 2026 to now): multi-sport live athlete platform; Java/Spring Boot, PostgreSQL, Redis backend on GCP; live telemetry over WebSockets (STOMP) + Redis Pub/Sub; native Android app (Kotlin, Jetpack Compose) reading low-level watch and phone sensors, 3D models; AI coaching chatbot with Gemini; ~100 beta testers, three iterations.
+Founder, PixyVan: marketplace for shared LED advertising vans.
+Open source: API Dash, migrated core HTTP engine to Dio (Dart/Flutter).
+Education: B.Tech, JSS Academy of Technical Education, Noida (2016-2020). Certs: Azure AZ-104, AZ-900, AI-900.`;
+const SK=[['Java',/\bjava\b(?!script)/],['Spring Boot',/spring/],['Python',/python/],['SQL',/\bsql\b/],['REST APIs',/\brest(ful)?\b/],['GraphQL',/graphql|appsync/],['Microservices',/micro-?services?/],['Serverless',/serverless|lambda/],['AWS',/\baws\b|amazon web services/],['Azure',/azure/],['GCP',/\bgcp\b|google cloud/],['Redis',/redis/],['SQS',/\bsqs\b/],['ActiveMQ / messaging',/activemq|message (queue|broker)|\bmq\b/],['WebSockets',/websocket|real-?time/],['Event-driven',/event-?driven|event sourcing/],['PostgreSQL',/postgres/],['MySQL',/mysql/],['MongoDB',/mongo/],['Redshift',/redshift|data warehouse/],['Distributed systems',/distributed/],['RAG / LLMs',/\brag\b|\bllms?\b|gen ?ai|generative ai|large language/],['Databricks',/databricks/],['Kotlin',/kotlin/],['Android',/android|jetpack/],['Auth (JWT, RBAC)',/\bjwt\b|rbac|oauth|authentication/],['API design',/api design|api-first|apis?\b/],['Mentoring',/mentor/],['System design',/system design|architect/],['Swift / iOS',/\bswift\b|\bios\b/],['TypeScript',/typescript/],['React',/\breact\b/],['Node.js',/node\.?js/],['Docker',/docker|container/],['Firebase',/firebase/],['DynamoDB',/dynamodb/],['WebRTC / video streaming',/webrtc|video stream|\bhls\b/],['Wearables',/wearable|watchos|wear os|garmin/],['FastAPI',/fastapi/],['Next.js',/next\.?js/],['3D / Three.js',/three\.?js|webgl|unity/],['Infrastructure as code (CDK)',/\bcdk\b|infrastructure as code|\biac\b/],['Load testing',/load test|performance test|\bk6\b/],['Payments',/payment|razorpay/],['Reverse engineering',/reverse.engineer|ghidra/]];
+const GAP=[['Kafka',/kafka/],['Kubernetes',/kubernetes|\bk8s\b/],['Terraform',/terraform|cloudformation|pulumi/],['CI/CD',/ci\/cd|jenkins|github actions|gitlab ci/],['Go',/\bgolang\b|\bgo\b(?= |,|\))/],['C# / .NET',/c#|\.net/],['Scala',/\bscala\b/],['Spark',/\bspark\b/],['Airflow',/airflow/],['Elasticsearch',/elastic/],['Rust',/\brust\b/],['C++',/c\+\+/],['Machine learning research',/pytorch|tensorflow|model training/]];
+const localFit=t=>{const s=t.toLowerCase();const hit=SK.filter(k=>k[1].test(s)).map(k=>k[0]);const miss=GAP.filter(k=>k[1].test(s)).map(k=>k[0]);
+ const ys=[...s.matchAll(/(\d{1,2})\s*\+?\s*(?:-|to)?\s*\d{0,2}\s*\+?\s*years?/g)].map(m=>+m[1]).filter(n=>n>0&&n<30);const need=ys.length?Math.max(...ys):null;
+ let score=hit.length+miss.length?Math.round(100*hit.length/(hit.length+miss.length*1.4)):50;
+ if(need!==null){if(need<=5)score+=6;else score-=Math.min(20,(need-5)*6)}
+ score=Math.max(15,Math.min(95,score));
+ const strengths=hit.slice(0,8).map(h=>({point:h,evidence:EVI[h]||'On the CV and used in production.'}));
+ const gaps=miss.map(m=>({point:m,note:'Asked for in the listing and not in the CV or toolbox yet, so this would be new ground.'}));
+ if(need!==null)(need<=5?strengths:gaps).push(need<=5?{point:`${need}+ years asked`,evidence:'Kushagra has 5+ years of backend engineering, since June 2021.'}:{point:`${need}+ years asked`,note:'Kushagra has 5+ years, so this is a stretch on tenure.'});
+ return{score,verdict:score>=75?'Strong fit':score>=55?'Good fit':score>=35?'Partial fit':'Weak fit',summary:hit.length?`The listing asks for ${hit.length} things Kushagra already does${miss.length?` and ${miss.length} that aren't in the toolbox yet`:''}.`:'The listing names few technologies I could match. Paste the full description for a better read.',strengths,gaps,matched:hit,missing:miss}};
+const EVI={'Java':'Primary language for 5+ years across Publicis Sapient, Tredence, Whyminds.ai and Infosys.','Spring Boot':'REST APIs and services at Whyminds.ai and Infosys; PolyAthlete backend.','GraphQL':'Serverless GraphQL on AWS AppSync at Publicis Sapient, plus schema governance tooling.','AWS':'AppSync, Lambda, Cognito, SQS and Redshift in production.','Microservices':'Led a monolith to microservices migration at Tredence, scalability up 50%.','WebSockets':'Sub-second Redshift streaming at Tredence; live telemetry in PolyAthlete.','Redis':'Redis Pub/Sub for live broadcasting in PolyAthlete.','RAG / LLMs':'RAG chatbot on Llama 3 at Tredence; Gemini coaching in PolyAthlete.','MongoDB':'Indexing and query work at Whyminds.ai, reads 30-50% faster.','Event-driven':'Event-driven streaming with SQS at Tredence; ActiveMQ hub at Whyminds.ai.','Azure':'AZ-104, AZ-900, AI-900 certified; multi-cloud dashboard at Infosys.','Serverless':'Lambda and AppSync serverless APIs at Publicis Sapient.','Auth (JWT, RBAC)':'Built JWT authentication and RBAC modules at Whyminds.ai.','Redshift':'Filter-to-Redshift query streaming at Tredence.','Mentoring':'Mentored junior developers at Whyminds.ai.','PostgreSQL':'On the CV; the PolyAthlete backend runs on PostgreSQL (side project).','System design':'Architected event-driven streaming at Tredence and the whole PolyAthlete backend.','GCP':'PolyAthlete runs on Google Cloud Run with Cloud SQL (side project).','Swift / iOS':'Swift for the PolyAthlete Apple Watch and iOS work (side project).','TypeScript':'TypeScript for the PixyVan app and its AWS CDK backend (side project).','React':'React Native / Expo for the PixyVan app; Next.js for a hackathon build (side projects).','Node.js':'Node.js and Socket.IO server for the PixyVan LED van display (side project).','Docker':'Docker and Docker Compose for local stacks and integration tests (side projects).','Firebase':'Firebase Auth and Cloud Messaging in PolyAthlete (side project).','DynamoDB':'DynamoDB in the PixyVan serverless backend (side project).','WebRTC / video streaming':'Live video in PolyAthlete: Cloudflare Stream over WebRTC and YouTube Live over RTMPS (side project).','Wearables':'Garmin Connect IQ, Wear OS and Apple Watch apps streaming live workout data (side project).','FastAPI':'FastAPI backend for a sports-analytics hackathon build (side project).','Next.js':'Next.js front end for a sports-analytics hackathon build (side project).','3D / Three.js':'Three.js 3D avatars that run with live data in PolyAthlete (side project).','Infrastructure as code (CDK)':'AWS CDK for the PixyVan serverless backend (side project).','Load testing':'k6 load tests against the PolyAthlete backend (side project).','Payments':'Designed Razorpay marketplace payments for PixyVan (side project).','Reverse engineering':'Ghidra and JADX for reverse-engineering apps (side-project research).','Python':'Python for the Tredence RAG chatbot and for FastAPI and pytest in side projects.','Databricks':'Databricks for the Llama 3 RAG chatbot at Tredence.','Kotlin':'Native Android app for PolyAthlete in Kotlin (side project).','Android':'Native Android app for PolyAthlete in Kotlin and Jetpack Compose (side project).'};
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const res=$('#res'),jd=$('#jd'),go=$('#go'),stop=$('#stop');
+const dial=n=>{const c=2*Math.PI*54,col=n>=75?'var(--red)':n>=55?'#ff5a4f':n>=35?'#e8a400':'var(--grey)';return`<svg class="dial" viewBox="0 0 132 132" role="img" aria-label="Fit score ${n} out of 100"><circle cx="66" cy="66" r="54" fill="none" stroke="var(--line)" stroke-width="14"/><circle cx="66" cy="66" r="54" fill="none" stroke="${col}" stroke-width="14" stroke-linecap="round" stroke-dasharray="${c*n/100} ${c}" transform="rotate(-90 66 66)"/><text x="66" y="74" text-anchor="middle" font-family="Geist" font-weight="800" font-size="34" fill="currentColor">${n}</text></svg>`};
+const render=(r,eng)=>{const n=Math.max(0,Math.min(100,Math.round(+r.score||0)));
+ res.innerHTML=`<div class="top">${dial(n)}<div><h3>${esc(r.verdict||'')}</h3><div class="eng">${esc(eng)}</div></div></div>
+ <p style="margin-top:16px">${esc(r.summary||'')}</p>
+ ${(r.strengths||[]).length?`<h4>Why I fit</h4><ul>${r.strengths.map(x=>`<li><b>${esc(x.point)}</b><span>${esc(x.evidence)}</span></li>`).join('')}</ul>`:''}
+ ${(r.gaps||[]).length?`<h4>Gaps to talk about</h4><ul>${r.gaps.map(x=>`<li><b>${esc(x.point)}</b><span>${esc(x.note)}</span></li>`).join('')}</ul>`:''}
+ ${(r.matched||[]).length||(r.missing||[]).length?`<div class="chips">${(r.matched||[]).map(m=>`<span class="chip ok">${esc(m)}</span>`).join('')}${(r.missing||[]).map(m=>`<span class="chip no">${esc(m)}</span>`).join('')}</div>`:''}
+ <div style="margin-top:20px;display:flex;flex-wrap:wrap;gap:10px"><a class="btn red" href="#contact">Talk to me</a><button type="button" class="btn ghost" id="dl3">Get my resume</button></div>`;
+ $('#dl3').addEventListener('click',download);if(n>=75){const b=res.getBoundingClientRect();burst(b.left+b.width/2,b.top+60)}};
+let sample=null,ctl=null;
+if(window.claude&&claude.use)claude.use('sample').then(f=>sample=f).catch(()=>{});
+const PROMPT=t=>`You are screening a candidate for a recruiter. Compare the candidate profile with the job description and judge the fit honestly: do not inflate, and do not count skills the profile does not show.
+Reply with only JSON: {"score": integer 0-100, "verdict": "Strong fit"|"Good fit"|"Partial fit"|"Weak fit", "summary": "2 sentences addressed to the recruiter", "strengths": [{"point": "short requirement", "evidence": "one sentence citing the specific role or project from the profile"}] (3-6 items), "gaps": [{"point": "short requirement", "note": "one sentence on the gap and any adjacent experience"}] (0-5 items), "matched": [short skill names, up to 10], "missing": [short skill names, up to 6]}.
+Write in plain English and refer to the candidate by name (Kushagra), never with pronouns.
+
+CANDIDATE PROFILE:
+${PROFILE}
+
+FULL TOOLBOX (hands-on; items not named in a job above come from side projects such as PolyAthlete, PixyVan and hackathon builds, so count them as real experience but say when evidence is from a side project rather than a full-time role):
+${TOOLS.map(([c,xs])=>c+': '+xs.join(', ')).join('\n')}
+
+JOB DESCRIPTION:
+${t.slice(0,20000)}`;
+const busy=b=>{go.disabled=b;stop.hidden=!b;go.textContent=b?'Checking...':'Check my fit'};
+const run=async()=>{const t=jd.value.trim();if(t.split(/\s+/).length<15){res.innerHTML='<div class="empty">Paste a bit more of the job description, at least a few sentences, so there is something to compare.</div>';return}
+ if(sample){busy(true);ctl=new AbortController();res.innerHTML='<div class="empty">Claude is reading the listing against my experience. This takes up to a minute.</div>';
+  try{const r=await sample.json(PROMPT(t),{signal:ctl.signal});if(!r||typeof r!=='object')throw{code:'invalid_json'};render(r,'Analysed by Claude against my CV');busy(false);return}
+  catch(e){busy(false);if(e&&e.code==='cancelled'){res.innerHTML='<div class="empty">Stopped.</div>';return}
+   if(e&&['not_granted','sampling_disabled','not_declared','capability_disabled','capability_removed'].includes(e.code))sample=null;
+   render(localFit(t),e&&e.code==='rate_limited'?'Claude is busy right now, so this is the quick keyword match. Try again in a bit for the full analysis.':'Quick keyword match (Claude was not available for this check)');return}}
+ render(localFit(t),'Quick keyword match against my CV and toolbox')};
+go.addEventListener('click',run);
+$('#pasteJd').addEventListener('click',e=>{e.preventDefault();jd.scrollIntoView({block:'center',behavior:reduce?'auto':'smooth'});jd.focus({preventScroll:true})});stop.addEventListener('click',()=>ctl&&ctl.abort());
+const cnt=()=>{const w=jd.value.trim()?jd.value.trim().split(/\s+/).length:0;$('#count').textContent=w+' words'};jd.addEventListener('input',cnt);
+const readFile=f=>{if(!f)return;if(!/\.(txt|md)$/i.test(f.name)&&!/^text\//.test(f.type)){toast('Please use a .txt or .md file, or paste the text');return}if(f.size>500000){toast('That file is too large');return}f.text().then(x=>{jd.value=x;cnt();toast('Loaded '+f.name)})};
+$('#jdfile').addEventListener('change',e=>readFile(e.target.files[0]));
+const drop=$('#drop');['dragenter','dragover'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add('over')}));['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove('over')}));drop.addEventListener('drop',e=>readFile(e.dataTransfer.files[0]));
+$('#sampleJd').addEventListener('click',()=>{jd.value=`Senior Backend Engineer (sample listing)
+We're looking for a backend engineer with 5+ years of experience building scalable distributed systems in Java and Spring Boot. You will design REST and GraphQL APIs, build event-driven microservices on AWS (Lambda, SQS), and work with PostgreSQL and Redis. Experience with Kafka and Kubernetes is a plus. Bonus: exposure to LLMs or RAG pipelines. You will mentor engineers and take part in system design.`;cnt();toast('Sample loaded: press Check my fit')});
+
+/* toolbox: every technology, by area */
+const TOOLS=[
+ ['Languages',['Java','Kotlin','Swift','Python','SQL','TypeScript','JavaScript','Dart','Monkey C']],
+ ['Backend',['Spring Boot','REST APIs','GraphQL','Microservices','Serverless APIs','FastAPI','Node.js','Socket.IO','Flyway','JWT','RBAC','OAuth 2.0']],
+ ['Real-time and messaging',['WebSockets (STOMP)','Redis Pub/Sub','AWS SQS','ActiveMQ','Event-driven architecture','WebRTC (WHIP/WHEP)','LL-HLS','RTMPS']],
+ ['AWS',['AppSync','Lambda','Cognito','SQS','Redshift','API Gateway','DynamoDB','S3','Step Functions','IoT Core','CDK']],
+ ['Google Cloud and Firebase',['Cloud Run','Cloud SQL','Firebase Auth','Firebase Cloud Messaging','Google Maps SDK']],
+ ['Other clouds',['Microsoft Azure','Oracle Cloud (OCI)','Cloudflare Stream']],
+ ['Databases and data',['PostgreSQL','MySQL','MongoDB','Redis','Amazon Redshift','DynamoDB','Room / SQLite','Databricks']],
+ ['AI and LLMs',['RAG','LLM integration','Llama 3','Gemini API','Claude API','Agent tool calling','Streamlit']],
+ ['Android',['Jetpack Compose','Room','Health Connect','CameraX','ExoPlayer / Media3','Gradle']],
+ ['Apple',['SwiftUI','watchOS','HealthKit','Xcode']],
+ ['Wearables and sensors',['Garmin Connect IQ','Wear OS / Galaxy Watch','BLE','GPS + IMU sensors','WHOOP API','GoPro','Meta glasses','FIT files']],
+ ['Web, 3D and vision',['React','Next.js','React Native / Expo','Vite','Three.js','3D avatars (GLB)','Unity','MediaPipe']],
+ ['Integrations',['Strava API','YouTube Live','Razorpay','OSRM routing','GoldenCheetah']],
+ ['Testing and delivery',['Docker','Docker Compose','k6 load testing','pytest','Maven','Git and GitHub']],
+ ['Reverse engineering',['Ghidra','JADX']]];
+/* toolbox notes: where and how each tool was used. J = job, S = side project */
+const NOTES={
+'Java':['J','Main backend language since 2021: Whyminds.ai, Infosys, and the Spring Boot backend of PolyAthlete.'],
+'Kotlin':['S','The PolyAthlete Android app and its Wear OS watch app.'],
+'Swift':['S','The PolyAthlete Apple Watch app and iOS port.'],
+'Python':['J','The Llama 3 RAG chatbot at Tredence; FastAPI and pytest in side projects.'],
+'SQL':['J','Filter-to-Redshift queries at Tredence; PostgreSQL schemas and migrations for PolyAthlete.'],
+'TypeScript':['S','The PixyVan customer app, its AWS CDK backend and the LED van display.'],
+'JavaScript':['S','Browser code for the PixyVan van display and the Three.js avatar view in PolyAthlete.'],
+'Dart':['S','Open-source API Dash: moved its core HTTP engine to the Dio library.'],
+'Monkey C':['S','The PolyAthlete Garmin Connect IQ app for the Forerunner 165.'],
+'Spring Boot':['J','REST APIs and security at Whyminds.ai, the Infosys performance dashboard, and the PolyAthlete backend.'],
+'REST APIs':['J','Whyminds.ai services, and the PolyAthlete API behind the Android, iOS and watch apps.'],
+'GraphQL':['J','Serverless GraphQL on AWS AppSync at Publicis Sapient, plus schema governance tooling.'],
+'Microservices':['J','Led a monolith-to-microservices migration of a Data Delivery API at Tredence (+50% scalability).'],
+'Serverless APIs':['J','AppSync and Lambda at Publicis Sapient; Lambda and API Gateway for the PixyVan backend.'],
+'FastAPI':['S','Backend of ATHLETE IQ, a sports-analytics hackathon build.'],
+'Node.js':['S','The server behind the PixyVan LED van display.'],
+'Socket.IO':['S','Links the phone remote to the PixyVan LED van display in real time.'],
+'Flyway':['S','Versioned PostgreSQL migrations for the PolyAthlete backend, now past V50.'],
+'JWT':['J','Authentication modules at Whyminds.ai; sign-in for PolyAthlete.'],
+'RBAC':['J','Role-based access control across distributed services at Whyminds.ai.'],
+'OAuth 2.0':['S','Linking Strava and WHOOP accounts in PolyAthlete.'],
+'WebSockets (STOMP)':['J','Live workout telemetry in PolyAthlete; sub-second results at Tredence; live updates at Whyminds.ai.'],
+'Redis Pub/Sub':['S','Fans live workout data out to followers in PolyAthlete.'],
+'AWS SQS':['J','Queued Redshift query workloads at Tredence.'],
+'ActiveMQ':['J','The email, SMS and in-app notification hub at Whyminds.ai (faults down 50%).'],
+'Event-driven architecture':['J','Tredence streaming, the Whyminds.ai notification hub, and PolyAthlete live runs.'],
+'WebRTC (WHIP/WHEP)':['S','Live video from the PolyAthlete app through Cloudflare Stream.'],
+'LL-HLS':['S','Low-latency playback of PolyAthlete live video for followers.'],
+'RTMPS':['S','Streams PolyAthlete workout video to YouTube Live with a stats overlay.'],
+'AppSync':['J','Serverless GraphQL APIs and schema governance at Publicis Sapient.'],
+'Lambda':['J','AppSync resolvers at Publicis Sapient; functions in the PixyVan backend.'],
+'Cognito':['J',"Auth for Nissan's vehicle catalogue APIs at Publicis Sapient."],
+'SQS':['J','Queued Redshift query workloads at Tredence.'],
+'Redshift':['J','User filters turned into Redshift queries, streamed back in under a second at Tredence.'],
+'API Gateway':['S','The HTTP front door of the PixyVan serverless backend.'],
+'DynamoDB':['S','Bookings and van data in the PixyVan serverless backend.'],
+'S3':['S','Ad uploads (videos and posters) in the PixyVan backend.'],
+'Step Functions':['S','Booking and ad workflow orchestration in the PixyVan backend.'],
+'IoT Core':['S','Connecting PixyVan vans to the backend.'],
+'CDK':['S','Defines the whole PixyVan backend as code.'],
+'Cloud Run':['S','Hosts the PolyAthlete backend in production.'],
+'Cloud SQL':['S',"PolyAthlete's production PostgreSQL database."],
+'Firebase Auth':['S','Sign-in for PolyAthlete and the PixyVan app.'],
+'Firebase Cloud Messaging':['S','Push notifications in PolyAthlete.'],
+'Google Maps SDK':['S','Run maps and routes in the PolyAthlete Android and iOS apps.'],
+'Microsoft Azure':['J','Part of the 8,000-server estate at Infosys. Certified AZ-104, AZ-900 and AI-900.'],
+'Oracle Cloud (OCI)':['J','OCI servers monitored in the Infosys performance dashboard.'],
+'Cloudflare Stream':['S','Live video ingest and playback for PolyAthlete.'],
+'PostgreSQL':['S','The main database of the PolyAthlete backend.'],
+'MySQL':['J','Relational work in my professional backend roles (listed on my CV).'],
+'MongoDB':['J','Indexing and query rewrites at Whyminds.ai: reads 30 to 50% faster.'],
+'Redis':['S','Pub/Sub for live data in the PolyAthlete backend.'],
+'Amazon Redshift':['J','The data warehouse behind the sub-second streaming app at Tredence.'],
+'Room / SQLite':['S','Offline storage in the PolyAthlete Android app: runs, recovery journal, phone motion.'],
+'Databricks':['J','The data platform behind the Llama 3 RAG chatbot at Tredence.'],
+'RAG':['J','Customer-feedback chatbot at Tredence: 70% less manual work, insights 300% faster.'],
+'LLM integration':['J','The Tredence feedback chatbot, and Jock, the AI coach in PolyAthlete.'],
+'Llama 3':['J','The model behind the Tredence feedback chatbot.'],
+'Gemini API':['S','Powers Jock, the AI training coach and chat participant in PolyAthlete.'],
+'Claude API':['S','Workout micro-insights in a telemetry-analysis side project.'],
+'Agent tool calling':['S','Jock can read goals and create group runs through tools, with the user approving.'],
+'Streamlit':['J','The front end of the Tredence RAG chatbot.'],
+'Jetpack Compose':['S','Every screen of the PolyAthlete Android app.'],
+'Room':['S','Local database of the PolyAthlete Android app.'],
+'Health Connect':['S','Reads sleep, HRV and resting heart rate (Garmin data included) into PolyAthlete.'],
+'CameraX':['S','The workout camera for live video and photos in PolyAthlete.'],
+'ExoPlayer / Media3':['S','Plays the GoPro live feed inside PolyAthlete.'],
+'Gradle':['S','Builds the PolyAthlete Android app.'],
+'SwiftUI':['S','The interface of the PolyAthlete Apple Watch app.'],
+'watchOS':['S','PolyAthlete on Apple Watch, ported from the Garmin app.'],
+'HealthKit':['S','HRV and resting heart rate from Apple Health in PolyAthlete.'],
+'Xcode':['S','Building the PolyAthlete iOS and watchOS apps.'],
+'Garmin Connect IQ':['S','A Forerunner 165 app that streams live runs to the PolyAthlete phone app.'],
+'Wear OS / Galaxy Watch':['S','Where PolyAthlete began: my Samsung watch streaming a half marathon to my phone.'],
+'BLE':['S','Watch and accessory links for PolyAthlete.'],
+'GPS + IMU sensors':['S','Phone-only run and football tracking: steps, cadence, impacts and heat maps.'],
+'WHOOP API':['S','Recovery, sleep and strain on the PolyAthlete Today screen.'],
+'GoPro':['S','HERO10/11 live picture streamed to the phone with a stats overlay.'],
+'Meta glasses':['S','A hands-free camera experiment in PolyAthlete, later removed.'],
+'FIT files':['S','Parsing Garmin workout files for telemetry analysis.'],
+'React':['S','React Native for the PixyVan app; Next.js for a hackathon build.'],
+'Next.js':['S','The front end of ATHLETE IQ, a sports-analytics hackathon build.'],
+'React Native / Expo':['S','The PixyVan customer app, the one embedded on this site.'],
+'Vite':['S','Dev server and build for the PixyVan LED van display.'],
+'Three.js':['S','The 3D avatar that runs with live data in PolyAthlete.'],
+'3D avatars (GLB)':['S','Rigged runner avatars exported as GLB for PolyAthlete.'],
+'Unity':['S',"Avatar art and animation work for PolyAthlete's 3D runner."],
+'MediaPipe':['S','Face tracking and rock-paper-scissors hand gestures on the PixyVan LED van.'],
+'Strava API':['S','Imports a year of activities into PolyAthlete through server-side OAuth.'],
+'YouTube Live':['S','Simulcasts PolyAthlete workouts with a live stats overlay.'],
+'Razorpay':['S','Marketplace payments design for PixyVan, with van-owner payouts.'],
+'OSRM routing':['S','The route builder in PolyAthlete.'],
+'GoldenCheetah':['S','Runs hundreds of analyses on workout files in a telemetry side project.'],
+'Docker':['S','Integration tests and local stacks for PolyAthlete and hackathon builds.'],
+'Docker Compose':['S','A one-command local stack for the ATHLETE IQ build.'],
+'k6 load testing':['S','Load-tested the PolyAthlete backend and found a database deadlock to fix.'],
+'pytest':['S','The test suite of the ATHLETE IQ hackathon backend.'],
+'Maven':['J','Builds for Java backend services.'],
+'Git and GitHub':['J','Version control, pull requests and reviews for everything on this page.'],
+'Ghidra':['S','Native-code analysis in app teardown research for product design.'],
+'JADX':['S','Android app teardowns, such as how Strava builds routes, for product research.']};
+const GLYPH={'Languages':'&lt;/&gt;','Backend':'{ }','Real-time and messaging':'~&gt;','AWS':'aws','Google Cloud and Firebase':'gcp','Other clouds':'az','Databases and data':'db','AI and LLMs':'ai','Android':'and','Apple':'ios','Wearables and sensors':'gps','Web, 3D and vision':'3d','Integrations':'api','Testing and delivery':'ci','Reverse engineering':'0x'};
+const tgrid=$('#tgrid'),tq=$('#tq'),tfil=$('#tfil');let tcat='All';
+$('#tcount').textContent=new Set(TOOLS.flatMap(c=>c[1]).map(x=>x.toLowerCase().replace(/^(amazon|aws) /,''))).size;
+tfil.innerHTML=['All',...TOOLS.map(c=>c[0])].map(c=>`<button type="button" aria-pressed="${c==='All'}">${c}</button>`).join('');
+const drawTools=()=>{const q=tq.value.trim().toLowerCase();let shown=0;
+ tgrid.innerHTML=TOOLS.map((c,i)=>[c,i]).filter(([c])=>tcat==='All'||c[0]===tcat).map(([[c,xs],i])=>{const m=q?xs.filter(x=>x.toLowerCase().includes(q)):xs;if(!m.length)return'';shown+=m.length;const v=['k','r','o','g2'][i%4];return`<div class="tcat ${v}${m.length>=10&&!q?' wide':''}" data-n="${m.length}"><h4><span class="g">${GLYPH[c]||'#'}</span>${c}<span class="n">${String(m.length).padStart(2,'0')}</span></h4><div class="chips">${m.map(x=>{const t=(NOTES[x]||['S'])[0]==='J'?'cj':'cs';return`<button type="button" class="chip t ${t}${q?' hit':''}" data-t="${esc(x)}">${esc(x)}</button>`}).join('')}</div></div>`}).join('');
+ $('#tnone').hidden=shown>0;fillRow()};
+const fillRow=()=>{const cards=[...tgrid.children];if(!cards.length)return;const last=cards[cards.length-1];last.style.gridColumn='';const cols=getComputedStyle(tgrid).gridTemplateColumns.split(' ').length;if(cols<2)return;const used=cards.reduce((n,c)=>n+(c.classList.contains('wide')?2:1),0);const rem=used%cols;if(rem)last.style.gridColumn='span '+Math.min(cols,cols-rem+(last.classList.contains('wide')?2:1))};
+const tro=new ResizeObserver(()=>fillRow());tro.observe(tgrid);
+tq.addEventListener('input',drawTools);
+const tip=document.createElement('div');tip.className='tip';tip.id='tip';tip.setAttribute('role','tooltip');document.body.appendChild(tip);
+let tipFor=null;
+const showTip=el=>{const n=NOTES[el.dataset.t];if(!n)return;tipFor=el;tip.innerHTML=`<span class="k">${n[0]==='J'?'At work':'Side project'}</span><b>${esc(el.dataset.t)}</b>${esc(n[1])}`;tip.classList.add('on');const r=el.getBoundingClientRect(),tw=tip.offsetWidth,th=tip.offsetHeight;const x=Math.min(Math.max(8,r.left+r.width/2-tw/2),innerWidth-tw-8);let y=r.top-th-10;if(y<76)y=r.bottom+10;tip.style.left=x+'px';tip.style.top=y+'px';el.setAttribute('aria-describedby','tip')};
+const hideTip=()=>{tip.classList.remove('on');if(tipFor)tipFor.removeAttribute('aria-describedby');tipFor=null};
+tgrid.addEventListener('pointerover',e=>{const c=e.target.closest('.chip.t');if(c&&e.pointerType!=='touch')showTip(c)});
+tgrid.addEventListener('pointerout',e=>{const c=e.target.closest('.chip.t');if(c&&!c.contains(e.relatedTarget)&&e.pointerType!=='touch')hideTip()});
+tgrid.addEventListener('click',e=>{const c=e.target.closest('.chip.t');if(!c)return;tipFor===c&&tip.classList.contains('on')?hideTip():showTip(c)});
+tgrid.addEventListener('focusin',e=>{const c=e.target.closest('.chip.t');if(c)showTip(c)});
+tgrid.addEventListener('focusout',hideTip);
+addEventListener('scroll',()=>{if(tipFor&&tip.classList.contains('on')){const r=tipFor.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)hideTip();else showTip(tipFor)}},{passive:true});
+addEventListener('keydown',e=>{if(e.key==='Escape')hideTip()});
+$('#tryTip').addEventListener('click',e=>{e.stopPropagation();const cs=[...tgrid.querySelectorAll('.chip.t')].filter(c=>{const r=c.getBoundingClientRect();return r.top>80&&r.bottom<innerHeight});const c=cs.length?cs[Math.floor(Math.random()*cs.length)]:tgrid.querySelector('.chip.t');if(!c)return;if(!cs.length)c.scrollIntoView({block:'center'});showTip(c)});
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('.chip.t'))hideTip()});
+tfil.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{tcat=b.textContent;tfil.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawTools()}));
+drawTools();
+}
+</script>
+</body>
+</html>
