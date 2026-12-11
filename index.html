@@ -447,7 +447,7 @@ button.stx{font:inherit;font-weight:700;border:0;cursor:pointer}
       <button type="button" class="btn red" id="dl2">Resume</button>
     </div>
     <div class="contact"><span>kush.villia@gmail.com</span><span>Bengaluru, India</span></div>
-    <p class="mono" style="margin-top:26px">Psst: <strong>the stickers are throwable</strong> <button type="button" id="tidy" class="btn ghost" style="min-height:36px;padding:6px 14px;font-size:12px;margin-left:6px">Tidy up</button></p>
+    <p class="mono" style="margin-top:26px">Psst: <strong>the stickers are throwable</strong></p>
   </div>
 </section>
 <footer class="mono" style="color:#bdbdbd"><span>© 2026 Kushagra Dwivedi</span><span>You ran <b id="kmEnd">21.1</b> km to get here</span><a href="https://polyathlete.live">polyathlete.live</a></footer>
@@ -508,7 +508,6 @@ const neatLayout=()=>{const W=play.clientWidth,mid=play.querySelector('.mid'),ga
 const tidy=()=>neat?neatLayout():scatter();
 const glide=()=>{stks.forEach(s=>s.classList.add('glide'));setTimeout(()=>stks.forEach(s=>s.classList.remove('glide')),650)};
 tidy();
-$('#tidy').addEventListener('click',e=>{neat=!neat;e.currentTarget.textContent=neat?'Scatter them':'Tidy up';glide();tidy();if(neat){const b=play.getBoundingClientRect();if(b.bottom>innerHeight)play.scrollIntoView({block:'end',behavior:reduce?'auto':'smooth'})}});
 const ro=new ResizeObserver(()=>tidy());ro.observe(play);
 let z=5;
 stks.forEach(s=>{let sx,sy,ox,oy,vx=0,vy=0,lx,ly;
