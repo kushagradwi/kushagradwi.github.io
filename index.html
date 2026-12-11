@@ -775,7 +775,9 @@ const showTip=el=>{const n=NOTES[el.dataset.t];if(!n)return;tipFor=el;tip.innerH
 const hideTip=()=>{tip.classList.remove('on');if(tipFor)tipFor.removeAttribute('aria-describedby');tipFor=null};
 tgrid.addEventListener('pointerover',e=>{const c=e.target.closest('.chip.t');if(c&&e.pointerType!=='touch')showTip(c)});
 tgrid.addEventListener('pointerout',e=>{const c=e.target.closest('.chip.t');if(c&&!c.contains(e.relatedTarget)&&e.pointerType!=='touch')hideTip()});
-tgrid.addEventListener('click',e=>{const c=e.target.closest('.chip.t');if(!c)return;tipFor===c&&tip.classList.contains('on')?hideTip():showTip(c)});
+let tipWasOpen=false;
+tgrid.addEventListener('pointerdown',e=>{const c=e.target.closest('.chip.t');tipWasOpen=!!c&&tipFor===c&&tip.classList.contains('on')});
+tgrid.addEventListener('click',e=>{const c=e.target.closest('.chip.t');if(!c)return;if(tipWasOpen)hideTip();else showTip(c);tipWasOpen=false});
 tgrid.addEventListener('focusin',e=>{const c=e.target.closest('.chip.t');if(c)showTip(c)});
 tgrid.addEventListener('focusout',hideTip);
 addEventListener('scroll',()=>{if(tipFor&&tip.classList.contains('on')){const r=tipFor.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)hideTip();else showTip(tipFor)}},{passive:true});
