@@ -65,7 +65,7 @@ nav .btn{min-height:40px;padding:8px 18px;font-size:13px}
 .logo .mk{position:relative;height:calc(80px*var(--k,1));border-radius:calc(16px*var(--k,1));padding:calc(12px*var(--k,1)) calc(16px*var(--k,1));box-shadow:0 calc(6px*var(--k,1)) 0 rgba(0,0,0,.2)}
 .logo .mk img{height:calc(34px*var(--k,1));max-height:none}
 .logo.now small{color:#fff;font-weight:600}
-.logo.grad .mk{display:flex;align-items:center;justify-content:center;gap:calc(8px*var(--k,1))}.logo.grad .mk svg{height:calc(36px*var(--k,1));width:auto;flex:none}.logo.grad .mk b{font:800 calc(17px*var(--k,1))/1 Geist,sans-serif;letter-spacing:-.03em;color:#0a0a0a;text-transform:uppercase}.logo.grad{cursor:default}
+.logo.grad .mk{display:flex;align-items:center;justify-content:center;gap:calc(8px*var(--k,1))}.logo.grad .mk svg{height:calc(50px*var(--k,1));width:auto;flex:none}.logo.grad .mk b{font:800 calc(17px*var(--k,1))/1 Geist,sans-serif;letter-spacing:-.03em;color:#0a0a0a;text-transform:uppercase}.logo.grad{cursor:default}
 .logo.now .mk::after{content:"Now";position:absolute;top:-12px;right:-10px;background:#0a0a0a;color:#fff;font:700 12px "Geist Mono",monospace;text-transform:uppercase;padding:5px 10px;border-radius:999px;transform:rotate(8deg);box-shadow:0 0 0 2px #fff}
 .logo:hover .mk{transform:rotate(-4deg) scale(1.06)}
 .logo b{font-size:13px;font-weight:600}
@@ -465,7 +465,7 @@ const jobs=[
  {id:'whyminds',n:'Whyminds.ai',lg:'logos/whyminds.png',r:'Software Engineer',d:'Jan 2024 to Jul 2024',p:'A unified email, SMS and in-app notifications hub on ActiveMQ and WebSockets, faults down 50%; JWT and RBAC security; MongoDB reads 30 to 50% faster.'},
  {id:'infosys',n:'Infosys',lg:'logos/infosys.svg',r:'Backend Engineer',d:'Jun 2021 to Dec 2023',p:'A Spring Boot performance dashboard over 8,000+ servers across Azure, AWS, OCI and on-prem for 10+ teams; downtime down 70%.'}];
 {const order=[{grad:true},...[...jobs].reverse()],ks=order.map((_,i)=>+(1.2**(i-1)).toFixed(3));$('#logos').style.gridTemplateColumns=ks.map(k=>k+'fr').join(' ');
-$('#logos').innerHTML=order.map((j,i)=>j.grad?`<div class="logo grad" style="--k:${ks[i]}"><span class="mk"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#cap"/></svg><b>B.Tech</b></span><small>Graduated 2020<br>JSS Academy, Noida</small></div>`:`<a class="logo${i===order.length-1?' now':''}" style="--k:${ks[i]}" href="work/${j.id}.html"><span class="mk"><img alt="${j.n}" src="${j.lg}"></span><small>${j.r}<br>${j.d}</small></a>`).join('');}
+$('#logos').innerHTML=order.map((j,i)=>j.grad?`<div class="logo grad" style="--k:${ks[i]}"><span class="mk"><svg viewBox="0 0 64 64" role="img" aria-label="Graduation cap"><use href="#cap"/></svg></span><small>Graduated 2020<br>JSS Academy, Noida</small></div>`:`<a class="logo${i===order.length-1?' now':''}" style="--k:${ks[i]}" href="work/${j.id}.html"><span class="mk"><img alt="${j.n}" src="${j.lg}"></span><small>${j.r}<br>${j.d}</small></a>`).join('');}
 $('#jobs').innerHTML=jobs.map(j=>`<div class="job"><div class="mono" style="padding-top:4px">${j.d}</div><div><h4>${j.r}, ${j.n}</h4><p>${j.p} <a class="stx" href="work/${j.id}.html">Read the full story →</a></p></div></div>`).join('');
 
 /* photo sticker wiggles */
