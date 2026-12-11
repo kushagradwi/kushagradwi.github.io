@@ -757,7 +757,7 @@ const NOTES={
 'JADX':['S','Android app teardowns, such as how Strava builds routes, for product research.']};
 const GLYPH={'Languages':'&lt;/&gt;','Backend':'{ }','Real-time and messaging':'~&gt;','AWS':'aws','Google Cloud and Firebase':'gcp','Other clouds':'az','Databases and data':'db','AI and LLMs':'ai','Android':'and','Apple':'ios','Wearables and sensors':'gps','Web, 3D and vision':'3d','Integrations':'api','Testing and delivery':'ci','Reverse engineering':'0x'};
 const tgrid=$('#tgrid'),tq=$('#tq'),tfil=$('#tfil');let tcat='All';
-{const tn=new Set(TOOLS.flatMap(c=>c[1]).map(x=>x.toLowerCase().replace(/^(amazon|aws) /,''))).size;$('#tcount').textContent=tn>=100?'100+':tn}
+{const tn=new Set(TOOLS.flatMap(c=>c[1]).map(x=>x.toLowerCase().replace(/^(amazon|aws) /,''))).size;$('#tcount').textContent=tn>=99?'99+':tn}
 tfil.innerHTML=['All',...TOOLS.map(c=>c[0])].map(c=>`<button type="button" aria-pressed="${c==='All'}">${c}</button>`).join('');
 const drawTools=()=>{const q=tq.value.trim().toLowerCase();let shown=0;
  tgrid.innerHTML=TOOLS.map((c,i)=>[c,i]).filter(([c])=>tcat==='All'||c[0]===tcat).map(([[c,xs],i])=>{const m=q?xs.filter(x=>x.toLowerCase().includes(q)):xs;if(!m.length)return'';shown+=m.length;const v=['k','r','o','g2'][i%4];return`<div class="tcat ${v}${m.length>=10&&!q?' wide':''}" data-n="${m.length}"><h4><span class="g">${GLYPH[c]||'#'}</span>${c}<span class="n">${String(m.length).padStart(2,'0')}</span></h4><div class="chips">${m.map(x=>{const t=(NOTES[x]||['S'])[0]==='J'?'cj':'cs';return`<button type="button" class="chip t ${t}${q?' hit':''}" data-t="${esc(x)}">${esc(x)}</button>`}).join('')}</div></div>`}).join('');
