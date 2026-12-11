@@ -40,6 +40,8 @@ p{margin:0 0 1em}a{color:inherit}
 .btn.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px var(--line)}
 .btn[disabled]{opacity:.5;cursor:wait;transform:none}
 .btn svg{width:22px;height:22px}
+.btn .meet{width:24px;height:auto;flex:none;background:#fff;border-radius:6px;padding:3px}
+.btn.meetbtn{gap:9px}
 .dark .btn:not(.red):not(.ghost){background:#fff;color:#0a0a0a}
 :focus-visible{outline:3px solid var(--acc);outline-offset:3px;border-radius:8px}
 .row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:36px}
@@ -147,6 +149,10 @@ nav .btn{min-height:40px;padding:8px 18px;font-size:13px}
 .res h4{margin:22px 0 8px;font-size:14px;text-transform:uppercase}
 .res ul{margin:0;padding-left:20px}.res li{margin-bottom:8px}
 .res li b{display:block}.res li span{color:var(--grey);font-size:15px}
+.res{position:relative;transition:opacity .3s}
+.res.demo>:not(.demotag){opacity:.5;filter:saturate(.75);transition:opacity .3s}
+.res.demo:hover>:not(.demotag){opacity:.65}
+.demotag{position:absolute;top:-14px;right:18px;background:#0a0a0a;color:#fff;font:700 12px "Geist Mono",monospace;text-transform:uppercase;padding:6px 12px;border-radius:999px;transform:rotate(4deg);box-shadow:0 0 0 2px #fff,0 3px 0 2px #0a0a0a}
 .empty{color:var(--grey);display:grid;place-items:center;text-align:center;min-height:290px}
 /* footer playground */
 .play{position:relative;min-height:520px;overflow:hidden;border-top:1px solid var(--line);touch-action:pan-y}
@@ -294,7 +300,7 @@ button.stx{font:inherit;font-weight:700;border:0;cursor:pointer}
 <nav aria-label="Main" class="r">
   <a class="me" href="#top">Kushagra Dwivedi</a>
   <div class="links mono"><a href="#about">About</a><a href="#toolbox">Skills</a><a href="#work">Work</a><a href="#fit" class="stx navstx"><span class="hr">HR?</span>Check if I'm fit for your role →</a><a href="#contact">Contact</a><span class="km mono" id="km">0.0 km</span></div>
-  <a class="btn" href="#contact">Let's talk</a>
+  <a class="btn meetbtn" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Chat%20with%20Kushagra%20Dwivedi&amp;details=Booked%20from%20kushagradwi.github.io.%20Pick%20a%20time%20that%20suits%20you%20and%20save%3A%20Google%20Calendar%20adds%20a%20Google%20Meet%20link%20and%20sends%20the%20invite.&amp;add=kush.villia%40gmail.com" target="_blank" rel="noopener" title="Opens Google Calendar with a Google Meet invite to Kushagra"><svg class="meet" viewBox="0 0 87.5 72" aria-hidden="true"><path fill="#00832d" d="M49.5 36l8.53 9.75 11.47 7.33 2-17.02-2-16.64-11.69 6.44z"/><path fill="#0066da" d="M0 51.5V66c0 3.315 2.685 6 6 6h14.5l3-10.96-3-9.54-9.95-3z"/><path fill="#e94235" d="M20.5 0L0 20.5l10.55 3 9.95-3 2.95-9.41z"/><path fill="#2684fc" d="M20.5 20.5H0v31h20.5z"/><path fill="#00ac47" d="M82.6 8.68L69.5 19.42v33.66l13.16 10.79c1.97 1.54 4.85.135 4.85-2.37V11c0-2.535-2.945-3.925-4.91-2.32zM49.5 36v15.5h-29V72h43c3.315 0 6-2.685 6-6V53.08z"/><path fill="#ffba00" d="M63.5 0h-43v20.5h29V36l20-16.57V6c0-3.315-2.685-6-6-6z"/></svg>Let's talk</a>
   <i class="prog" id="prog" aria-hidden="true"></i>
 </nav>
 
@@ -430,7 +436,7 @@ button.stx{font:inherit;font-weight:700;border:0;cursor:pointer}
   <div class="mid">
     <h2>Shipping code<br>since 2021</h2>
     <div class="row" style="margin-top:28px">
-      <a class="btn" href="mailto:kush.villia@gmail.com">Let's connect</a>
+      <a class="btn meetbtn" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Chat%20with%20Kushagra%20Dwivedi&amp;details=Booked%20from%20kushagradwi.github.io.%20Pick%20a%20time%20that%20suits%20you%20and%20save%3A%20Google%20Calendar%20adds%20a%20Google%20Meet%20link%20and%20sends%20the%20invite.&amp;add=kush.villia%40gmail.com" target="_blank" rel="noopener" title="Opens Google Calendar with a Google Meet invite to Kushagra"><svg class="meet" viewBox="0 0 87.5 72" aria-hidden="true"><path fill="#00832d" d="M49.5 36l8.53 9.75 11.47 7.33 2-17.02-2-16.64-11.69 6.44z"/><path fill="#0066da" d="M0 51.5V66c0 3.315 2.685 6 6 6h14.5l3-10.96-3-9.54-9.95-3z"/><path fill="#e94235" d="M20.5 0L0 20.5l10.55 3 9.95-3 2.95-9.41z"/><path fill="#2684fc" d="M20.5 20.5H0v31h20.5z"/><path fill="#00ac47" d="M82.6 8.68L69.5 19.42v33.66l13.16 10.79c1.97 1.54 4.85.135 4.85-2.37V11c0-2.535-2.945-3.925-4.91-2.32zM49.5 36v15.5h-29V72h43c3.315 0 6-2.685 6-6V53.08z"/><path fill="#ffba00" d="M63.5 0h-43v20.5h29V36l20-16.57V6c0-3.315-2.685-6-6-6z"/></svg>Let's connect on Meet</a>
       <button type="button" class="btn ghost" id="copy">Copy email</button>
       <button type="button" class="btn red" id="dl2">Resume</button>
     </div>
@@ -575,14 +581,14 @@ const EVI={'Java':'Primary language for 5+ years across Publicis Sapient, Treden
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const res=$('#res'),jd=$('#jd'),go=$('#go'),stop=$('#stop');
 const dial=n=>{const c=2*Math.PI*54,col=n>=75?'var(--red)':n>=55?'#ff5a4f':n>=35?'#e8a400':'var(--grey)';return`<svg class="dial" viewBox="0 0 132 132" role="img" aria-label="Fit score ${n} out of 100"><circle cx="66" cy="66" r="54" fill="none" stroke="var(--line)" stroke-width="14"/><circle cx="66" cy="66" r="54" fill="none" stroke="${col}" stroke-width="14" stroke-linecap="round" stroke-dasharray="${c*n/100} ${c}" transform="rotate(-90 66 66)"/><text x="66" y="74" text-anchor="middle" font-family="Geist" font-weight="800" font-size="34" fill="currentColor">${n}</text></svg>`};
-const render=(r,eng)=>{const n=Math.max(0,Math.min(100,Math.round(+r.score||0)));
+const render=(r,eng,demo=false)=>{const n=Math.max(0,Math.min(100,Math.round(+r.score||0)));res.classList.toggle('demo',demo);
  res.innerHTML=`<div class="top">${dial(n)}<div><h3>${esc(r.verdict||'')}</h3><div class="eng">${esc(eng)}</div></div></div>
  <p style="margin-top:16px">${esc(r.summary||'')}</p>
  ${(r.strengths||[]).length?`<h4>Why I fit</h4><ul>${r.strengths.map(x=>`<li><b>${esc(x.point)}</b><span>${esc(x.evidence)}</span></li>`).join('')}</ul>`:''}
  ${(r.gaps||[]).length?`<h4>Gaps to talk about</h4><ul>${r.gaps.map(x=>`<li><b>${esc(x.point)}</b><span>${esc(x.note)}</span></li>`).join('')}</ul>`:''}
  ${(r.matched||[]).length||(r.missing||[]).length?`<div class="chips">${(r.matched||[]).map(m=>`<span class="chip ok">${esc(m)}</span>`).join('')}${(r.missing||[]).map(m=>`<span class="chip no">${esc(m)}</span>`).join('')}</div>`:''}
  <div style="margin-top:20px;display:flex;flex-wrap:wrap;gap:10px"><a class="btn red" href="#contact">Talk to me</a><button type="button" class="btn ghost" id="dl3">Get my resume</button></div>`;
- $('#dl3').addEventListener('click',download);if(n>=75){const b=res.getBoundingClientRect();burst(b.left+b.width/2,b.top+60)}};
+ $('#dl3').addEventListener('click',download);if(demo)res.insertAdjacentHTML('afterbegin','<span class="demotag">Sample report</span>');else if(n>=75){const b=res.getBoundingClientRect();burst(b.left+b.width/2,b.top+60)}};
 let sample=null,ctl=null;
 if(window.claude&&claude.use)claude.use('sample').then(f=>sample=f).catch(()=>{});
 const PROMPT=t=>`You are screening a candidate for a recruiter. Compare the candidate profile with the job description and judge the fit honestly: do not inflate, and do not count skills the profile does not show.
@@ -598,7 +604,9 @@ ${TOOLS.map(([c,xs])=>c+': '+xs.join(', ')).join('\n')}
 JOB DESCRIPTION:
 ${t.slice(0,20000)}`;
 const busy=b=>{go.disabled=b;stop.hidden=!b;go.textContent=b?'Checking...':'Check my fit'};
-const run=async()=>{const t=jd.value.trim();if(t.split(/\s+/).length<15){res.innerHTML='<div class="empty">Paste a bit more of the job description, at least a few sentences, so there is something to compare.</div>';return}
+const SAMPLE_JD=`Senior Backend Engineer (sample listing)
+We're looking for a backend engineer with 5+ years of experience building scalable distributed systems in Java and Spring Boot. You will design REST and GraphQL APIs, build event-driven microservices on AWS (Lambda, SQS), and work with PostgreSQL and Redis. Experience with Kafka and Kubernetes is a plus. Bonus: exposure to LLMs or RAG pipelines. You will mentor engineers and take part in system design.`;
+const run=async()=>{res.classList.remove('demo');const t=jd.value.trim();if(t.split(/\s+/).length<15){res.innerHTML='<div class="empty">Paste a bit more of the job description, at least a few sentences, so there is something to compare.</div>';return}
  if(sample){busy(true);ctl=new AbortController();res.innerHTML='<div class="empty">Claude is reading the listing against my experience. This takes up to a minute.</div>';
   try{const r=await sample.json(PROMPT(t),{signal:ctl.signal});if(!r||typeof r!=='object')throw{code:'invalid_json'};render(r,'Analysed by Claude against my CV');busy(false);return}
   catch(e){busy(false);if(e&&e.code==='cancelled'){res.innerHTML='<div class="empty">Stopped.</div>';return}
@@ -611,8 +619,8 @@ const cnt=()=>{const w=jd.value.trim()?jd.value.trim().split(/\s+/).length:0;$('
 const readFile=f=>{if(!f)return;if(!/\.(txt|md)$/i.test(f.name)&&!/^text\//.test(f.type)){toast('Please use a .txt or .md file, or paste the text');return}if(f.size>500000){toast('That file is too large');return}f.text().then(x=>{jd.value=x;cnt();toast('Loaded '+f.name)})};
 $('#jdfile').addEventListener('change',e=>readFile(e.target.files[0]));
 const drop=$('#drop');['dragenter','dragover'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add('over')}));['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove('over')}));drop.addEventListener('drop',e=>readFile(e.dataTransfer.files[0]));
-$('#sampleJd').addEventListener('click',()=>{jd.value=`Senior Backend Engineer (sample listing)
-We're looking for a backend engineer with 5+ years of experience building scalable distributed systems in Java and Spring Boot. You will design REST and GraphQL APIs, build event-driven microservices on AWS (Lambda, SQS), and work with PostgreSQL and Redis. Experience with Kafka and Kubernetes is a plus. Bonus: exposure to LLMs or RAG pipelines. You will mentor engineers and take part in system design.`;cnt();toast('Sample loaded: press Check my fit')});
+$('#sampleJd').addEventListener('click',()=>{jd.value=SAMPLE_JD;cnt();toast('Sample loaded: press Check my fit')});
+render(localFit(SAMPLE_JD),'Demo using a sample Senior Backend Engineer listing. Paste your own job description to get yours.',true);
 
 /* toolbox: every technology, by area */
 const TOOLS=[
