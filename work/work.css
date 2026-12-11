@@ -56,3 +56,4 @@ footer a{text-decoration:none}
 
 .btn .meet{width:22px;height:auto;flex:none;background:#fff;border-radius:6px;padding:3px}
 .btn.meetbtn{gap:9px}
+@media(max-width:600px){nav{gap:4px 18px;padding:8px 16px}nav .me{order:1;font-size:14px}nav .btn{order:2;min-height:38px;padding:6px 14px;font-size:12px}nav a.mono{order:3;padding:6px 0}nav .me{flex-basis:calc(100% - 150px)}}
