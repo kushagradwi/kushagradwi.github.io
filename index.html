@@ -149,10 +149,13 @@ nav .btn{min-height:40px;padding:8px 18px;font-size:13px}
 .res h4{margin:22px 0 8px;font-size:14px;text-transform:uppercase}
 .res ul{margin:0;padding-left:20px}.res li{margin-bottom:8px}
 .res li b{display:block}.res li span{color:var(--grey);font-size:15px}
-.res{position:relative;transition:opacity .3s}
+.res{position:relative;transition:opacity .3s;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.res.demo{overflow:hidden}
+.res.more{-webkit-mask-image:linear-gradient(#000 calc(100% - 70px),transparent);mask-image:linear-gradient(#000 calc(100% - 70px),transparent)}
+@media(max-width:860px){.res{max-height:none}}
 .res.demo>:not(.demotag){opacity:.5;filter:saturate(.75);transition:opacity .3s}
 .res.demo:hover>:not(.demotag){opacity:.65}
-.demotag{position:absolute;top:-14px;right:18px;background:#0a0a0a;color:#fff;font:700 12px "Geist Mono",monospace;text-transform:uppercase;padding:6px 12px;border-radius:999px;transform:rotate(4deg);box-shadow:0 0 0 2px #fff,0 3px 0 2px #0a0a0a}
+.demotag{position:absolute;z-index:2;top:14px;right:14px;background:#0a0a0a;color:#fff;font:700 12px "Geist Mono",monospace;text-transform:uppercase;padding:6px 12px;border-radius:999px;transform:rotate(4deg);box-shadow:0 0 0 2px #fff,0 3px 0 2px #0a0a0a}
 .empty{color:var(--grey);display:grid;place-items:center;text-align:center;min-height:290px}
 /* footer playground */
 .play{position:relative;min-height:520px;overflow:hidden;border-top:1px solid var(--line);touch-action:pan-y}
@@ -581,14 +584,17 @@ const EVI={'Java':'Primary language for 5+ years across Publicis Sapient, Treden
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const res=$('#res'),jd=$('#jd'),go=$('#go'),stop=$('#stop');
 const dial=n=>{const c=2*Math.PI*54,col=n>=75?'var(--red)':n>=55?'#ff5a4f':n>=35?'#e8a400':'var(--grey)';return`<svg class="dial" viewBox="0 0 132 132" role="img" aria-label="Fit score ${n} out of 100"><circle cx="66" cy="66" r="54" fill="none" stroke="var(--line)" stroke-width="14"/><circle cx="66" cy="66" r="54" fill="none" stroke="${col}" stroke-width="14" stroke-linecap="round" stroke-dasharray="${c*n/100} ${c}" transform="rotate(-90 66 66)"/><text x="66" y="74" text-anchor="middle" font-family="Geist" font-weight="800" font-size="34" fill="currentColor">${n}</text></svg>`};
-const render=(r,eng,demo=false)=>{const n=Math.max(0,Math.min(100,Math.round(+r.score||0)));res.classList.toggle('demo',demo);
+const render=(r0,eng,demo=false)=>{const r=demo?{...r0,strengths:(r0.strengths||[]).slice(0,3),gaps:(r0.gaps||[]).slice(0,1),matched:(r0.matched||[]).slice(0,6),missing:(r0.missing||[]).slice(0,2)}:r0;const n=Math.max(0,Math.min(100,Math.round(+r.score||0)));res.classList.toggle('demo',demo);res.scrollTop=0;
+ if(demo){res.innerHTML=`<span class="demotag">Sample report</span><div class="top">${dial(n)}<div><h3>${esc(r.verdict||'')}</h3><div class="eng">${esc(eng)}</div></div></div><p style="margin-top:14px">${esc(r.summary||'')}</p><h4>Why I fit</h4><div class="chips">${(r0.strengths||[]).slice(0,6).map(x=>`<span class="chip ok">${esc(x.point)}</span>`).join('')}</div>${(r0.gaps||[]).length?`<h4>Gaps to talk about</h4><div class="chips">${r0.gaps.slice(0,3).map(x=>`<span class="chip no">${esc(x.point)}</span>`).join('')}</div>`:''}`;fitRes();return}
  res.innerHTML=`<div class="top">${dial(n)}<div><h3>${esc(r.verdict||'')}</h3><div class="eng">${esc(eng)}</div></div></div>
  <p style="margin-top:16px">${esc(r.summary||'')}</p>
  ${(r.strengths||[]).length?`<h4>Why I fit</h4><ul>${r.strengths.map(x=>`<li><b>${esc(x.point)}</b><span>${esc(x.evidence)}</span></li>`).join('')}</ul>`:''}
  ${(r.gaps||[]).length?`<h4>Gaps to talk about</h4><ul>${r.gaps.map(x=>`<li><b>${esc(x.point)}</b><span>${esc(x.note)}</span></li>`).join('')}</ul>`:''}
  ${(r.matched||[]).length||(r.missing||[]).length?`<div class="chips">${(r.matched||[]).map(m=>`<span class="chip ok">${esc(m)}</span>`).join('')}${(r.missing||[]).map(m=>`<span class="chip no">${esc(m)}</span>`).join('')}</div>`:''}
- <div style="margin-top:20px;display:flex;flex-wrap:wrap;gap:10px"><a class="btn red" href="#contact">Talk to me</a><button type="button" class="btn ghost" id="dl3">Get my resume</button></div>`;
- $('#dl3').addEventListener('click',download);if(demo)res.insertAdjacentHTML('afterbegin','<span class="demotag">Sample report</span>');else if(n>=75){const b=res.getBoundingClientRect();burst(b.left+b.width/2,b.top+60)}};
+ ${demo?'':`<div style="margin-top:20px;display:flex;flex-wrap:wrap;gap:10px"><a class="btn red" href="#contact">Talk to me</a><button type="button" class="btn ghost" id="dl3">Get my resume</button></div>`}`;
+ if(!demo)$('#dl3').addEventListener('click',download);fitRes();if(n>=75){const b=res.getBoundingClientRect();burst(b.left+b.width/2,b.top+60)}};
+const fitRes=()=>{const left=document.querySelector('.fit>div');if(!left||innerWidth<=860){res.style.maxHeight='';}else{res.style.maxHeight=Math.max(440,left.offsetHeight)+'px'}res.classList.toggle('more',res.scrollHeight>res.clientHeight+4&&res.scrollTop+res.clientHeight<res.scrollHeight-4)};
+res.addEventListener('scroll',fitRes,{passive:true});addEventListener('resize',fitRes);
 let sample=null,ctl=null;
 if(window.claude&&claude.use)claude.use('sample').then(f=>sample=f).catch(()=>{});
 const PROMPT=t=>`You are screening a candidate for a recruiter. Compare the candidate profile with the job description and judge the fit honestly: do not inflate, and do not count skills the profile does not show.
