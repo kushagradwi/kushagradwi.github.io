@@ -637,17 +637,17 @@ const TOOLS=[
  ['Backend',['Spring Boot','REST APIs','GraphQL','Microservices','Serverless APIs','FastAPI','Node.js','Socket.IO','Flyway','JWT','RBAC','OAuth 2.0']],
  ['Real-time and messaging',['WebSockets (STOMP)','Redis Pub/Sub','AWS SQS','ActiveMQ','Event-driven architecture','WebRTC (WHIP/WHEP)','LL-HLS','RTMPS']],
  ['AWS',['AppSync','Lambda','Cognito','SQS','Redshift','API Gateway','DynamoDB','S3','Step Functions','IoT Core','CDK']],
- ['Google Cloud and Firebase',['Cloud Run','Cloud SQL','Firebase Auth','Firebase Cloud Messaging','Google Maps SDK']],
+ ['Google Cloud and Firebase',['Cloud Run','Cloud SQL','Firebase Auth','Firebase Cloud Messaging','Firebase Emulator Suite','Google Maps SDK']],
  ['Other clouds',['Microsoft Azure','Oracle Cloud (OCI)','Cloudflare Stream']],
  ['Databases and data',['PostgreSQL','MySQL','MongoDB','Redis','Amazon Redshift','DynamoDB','Room / SQLite','Databricks']],
  ['AI and LLMs',['RAG','LLM integration','Llama 3','Gemini API','Claude API','Agent tool calling','Streamlit']],
- ['Android',['Jetpack Compose','Room','Health Connect','CameraX','ExoPlayer / Media3','Gradle']],
+ ['Android',['Jetpack Compose','Room','Health Connect','CameraX','ExoPlayer / Media3','Gradle','adb + logcat','Android Emulator']],
  ['Apple',['SwiftUI','watchOS','HealthKit','Xcode']],
  ['Wearables and sensors',['Garmin Connect IQ','Wear OS / Galaxy Watch','BLE','GPS + IMU sensors','WHOOP API','GoPro','Meta glasses','FIT files']],
  ['Web, 3D and vision',['React','Next.js','React Native / Expo','Vite','Three.js','3D avatars (GLB)','Unity','MediaPipe']],
  ['Integrations',['Strava API','YouTube Live','Razorpay','OSRM routing','GoldenCheetah']],
  ['Testing and delivery',['Docker','Docker Compose','k6 load testing','pytest','Maven','Git and GitHub']],
- ['Reverse engineering',['Ghidra','JADX']]];
+ ['Reverse engineering',['Ghidra','JADX','Hopper']]];
 /* toolbox notes: where and how each tool was used. J = job, S = side project */
 const NOTES={
 'Java':['J','Main backend language since 2021: Whyminds.ai, Infosys, and the Spring Boot backend of PolyAthlete.'],
@@ -750,10 +750,14 @@ const NOTES={
 'Maven':['J','Builds for Java backend services.'],
 'Git and GitHub':['J','Version control, pull requests and reviews for everything on this page.'],
 'Ghidra':['S','Native-code analysis in app teardown research for product design.'],
+'Hopper':['S','Disassembling macOS and iOS binaries alongside Ghidra in app teardown research.'],
+'adb + logcat':['S','Installing builds and reading logs on a Samsung phone while debugging PolyAthlete.'],
+'Android Emulator':['S','Running PolyAthlete instrumented tests and simulated GPS runs.'],
+'Firebase Emulator Suite':['S','Local sign-in testing for the PixyVan app against the Firebase Auth emulator.'],
 'JADX':['S','Android app teardowns, such as how Strava builds routes, for product research.']};
 const GLYPH={'Languages':'&lt;/&gt;','Backend':'{ }','Real-time and messaging':'~&gt;','AWS':'aws','Google Cloud and Firebase':'gcp','Other clouds':'az','Databases and data':'db','AI and LLMs':'ai','Android':'and','Apple':'ios','Wearables and sensors':'gps','Web, 3D and vision':'3d','Integrations':'api','Testing and delivery':'ci','Reverse engineering':'0x'};
 const tgrid=$('#tgrid'),tq=$('#tq'),tfil=$('#tfil');let tcat='All';
-$('#tcount').textContent=new Set(TOOLS.flatMap(c=>c[1]).map(x=>x.toLowerCase().replace(/^(amazon|aws) /,''))).size;
+{const tn=new Set(TOOLS.flatMap(c=>c[1]).map(x=>x.toLowerCase().replace(/^(amazon|aws) /,''))).size;$('#tcount').textContent=tn>=100?'100+':tn}
 tfil.innerHTML=['All',...TOOLS.map(c=>c[0])].map(c=>`<button type="button" aria-pressed="${c==='All'}">${c}</button>`).join('');
 const drawTools=()=>{const q=tq.value.trim().toLowerCase();let shown=0;
  tgrid.innerHTML=TOOLS.map((c,i)=>[c,i]).filter(([c])=>tcat==='All'||c[0]===tcat).map(([[c,xs],i])=>{const m=q?xs.filter(x=>x.toLowerCase().includes(q)):xs;if(!m.length)return'';shown+=m.length;const v=['k','r','o','g2'][i%4];return`<div class="tcat ${v}${m.length>=10&&!q?' wide':''}" data-n="${m.length}"><h4><span class="g">${GLYPH[c]||'#'}</span>${c}<span class="n">${String(m.length).padStart(2,'0')}</span></h4><div class="chips">${m.map(x=>{const t=(NOTES[x]||['S'])[0]==='J'?'cj':'cs';return`<button type="button" class="chip t ${t}${q?' hit':''}" data-t="${esc(x)}">${esc(x)}</button>`}).join('')}</div></div>`}).join('');
